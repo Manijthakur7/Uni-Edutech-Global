@@ -29,9 +29,9 @@ $on = fn(string $page) => $active === $page ? ' class="active"' : '';
       <div class="suggest" hidden></div>
     </form>
     <div class="hdr-actions">
-      <button class="btn btn-accent btn-sm hdr-cta" data-enquire="counselling">Talk to an Expert</button>
+      
       <a class="btn btn-light btn-sm hdr-cta hdr-call" href="<?= e(tel($brand['phone'])) ?>"><span aria-hidden="true">📞</span> <?= e($brand['phone']) ?></a>
-      <button class="btn btn-outline btn-sm" data-enquire="signup">Login / Sign Up</button>
+      <button class="btn btn-accent btn-sm hdr-cta" data-enquire="counselling">Talk to an Expert</button>
     </div>
   </div>
   <nav class="mainnav" id="mainnav" aria-label="Main">

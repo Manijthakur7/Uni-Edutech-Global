@@ -25,5 +25,5 @@ $crmLabels = ['created' => ['green', 'Sent'], 'merged' => ['green', 'Added to ex
     <?php endforeach; ?>
     <?php if (!$enquiries): ?><tr><td colspan="9" class="muted" style="text-align:center;padding:40px">No enquiries yet. Submit an Apply Now or Counselling form on the site to see it here.</td></tr><?php endif; ?>
   </tbody></table></div>
-  <p class="muted small" style="margin-top:14px"><?= $storageKind === 'file' ? 'Saved on this computer (data/enquiries.jsonl).' : ($storageKind === 'upstash-redis' ? 'Saved in the website’s online storage (Upstash Redis).' : '') ?></p>
+  <p class="muted small" style="margin-top:14px"><?= ['file' => 'Saved on this computer (data/enquiries.jsonl).', 'mysql' => 'Saved in the MySQL database (table enquiries).', 'upstash-redis' => 'Saved in the website’s online storage (Upstash Redis).'][$storageKind] ?? '' ?></p>
 </main>

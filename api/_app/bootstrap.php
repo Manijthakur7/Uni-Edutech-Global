@@ -16,11 +16,67 @@ const UE_ROOT = __DIR__ . '/../..';          // website root (styles.css, images
 })();
 function env(string $key, string $default = ''): string { $v = getenv($key); return $v === false ? $default : $v; }
 
+/* ---------- Database (optional) ----------
+   With DB_HOST + DB_NAME + DB_USER (+ DB_PASS, DB_PORT) set, the site reads universities, courses, fees,
+   exams and news from MySQL and saves enquiries there (import database/uni_edutech.sql first).
+   Without them it uses api/_app/data.php. DB_DSN (e.g. sqlite:/path/file.db) is also accepted. */
+function db(): ?PDO {
+    static $pdo = false;
+    if ($pdo !== false) return $pdo;
+    $dsn = env('DB_DSN');
+    if ($dsn === '' && env('DB_HOST') !== '' && env('DB_NAME') !== '') {
+        $dsn = 'mysql:host=' . env('DB_HOST') . ';port=' . env('DB_PORT', '3306') . ';dbname=' . env('DB_NAME') . ';charset=utf8mb4';
+    }
+    if ($dsn === '') return $pdo = null;
+    $pdo = new PDO($dsn, env('DB_USER') ?: null, env('DB_PASS') ?: null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, PDO::ATTR_EMULATE_PREPARES => false]);
+    if (str_starts_with($dsn, 'sqlite:')) $pdo->exec('PRAGMA foreign_keys = ON');
+    return $pdo;
+}
+/* Reads the database into the same shape as data.php. */
+function load_from_db(PDO $db): array {
+    $rows = fn(string $sql) => $db->query($sql)->fetchAll();
+    $num = fn($v) => $v === null ? null : ((float) $v == (int) $v ? (int) $v : (float) $v);
+    $set = array_column($rows('SELECT setting_key, setting_value FROM settings'), 'setting_value', 'setting_key');
+    $group = function (string $sql, string $key) use ($rows): array { $g = []; foreach ($rows($sql) as $r) $g[$r[$key]][] = $r; return $g; };
+    $courseExams = $group('SELECT course_name, exam_name FROM course_exams ORDER BY sort_order', 'course_name');
+    $appr = $group('SELECT university_id, approval FROM university_approvals ORDER BY sort_order', 'university_id');
+    $uex = $group('SELECT university_id, exam_name FROM university_exams ORDER BY sort_order', 'university_id');
+    $uc = $group('SELECT university_id, course_name, first_year_fee FROM university_courses ORDER BY sort_order', 'university_id');
+    $uf = $group('SELECT university_id, label, value FROM university_facts ORDER BY sort_order, id', 'university_id');
+    $partners = [];
+    foreach ($rows('SELECT * FROM universities ORDER BY sort_order, name') as $u) {
+        $id = $u['id'];
+        $pl = ['avg' => $num($u['placement_avg']), 'high' => $num($u['placement_high']), 'pct' => $num($u['placement_pct'])];
+        foreach (['avgLabel' => 'placement_avg_label', 'avgShort' => 'placement_avg_short', 'highLabel' => 'placement_high_label'] as $k => $col) if ($u[$col] !== null && $u[$col] !== '') $pl[$k] = $u[$col];
+        $partners[] = [
+            'id' => $id, 'name' => $u['name'], 'city' => $u['city'], 'cityGroup' => $u['city_group'], 'state' => $u['state'], 'type' => $u['type'], 'estd' => (int) $u['established'],
+            'approvals' => array_column($appr[$id] ?? [], 'approval'), 'ranking' => $u['ranking'], 'website' => $u['website'], 'feeSource' => $u['fee_source'], 'feeNote' => $u['fee_note'] ?? '',
+            'exams' => array_column($uex[$id] ?? [], 'exam_name'), 'online' => (bool) $u['is_online'], 'img' => $u['image'],
+            'photoCredit' => $u['photo_credit_text'] ? [$u['photo_credit_text'], $u['photo_credit_url'] ?? ''] : null,
+            'placement' => $pl, 'placementNote' => $u['placement_note'], 'placementSource' => $u['placement_source'], 'admissionNote' => $u['admission_note'],
+            'facts' => array_map(fn($f) => [$f['label'], $f['value']], $uf[$id] ?? []),
+            'courses' => array_map(fn($c) => [$c['course_name'], (int) $c['first_year_fee']], $uc[$id] ?? []),
+        ];
+    }
+    return [
+        'brand' => ['name' => $set['brand_name'] ?? 'Uni Edutech', 'tagline' => $set['tagline'] ?? '', 'phone' => $set['phone'] ?? '', 'email' => $set['email'] ?? '', 'address' => $set['address'] ?? ''],
+        'admissionSession' => $set['admission_session'] ?? '',
+        'streams' => array_map(fn($s) => ['id' => $s['id'], 'name' => $s['name'], 'icon' => $s['icon']], $rows('SELECT * FROM streams ORDER BY sort_order')),
+        'courses' => array_map(fn($c) => ['name' => $c['name'], 'full' => $c['full_name'], 'stream' => $c['stream_id'], 'level' => $c['level'], 'years' => $num($c['years']), 'exams' => array_column($courseExams[$c['name']] ?? [], 'exam_name')], $rows('SELECT * FROM courses ORDER BY sort_order')),
+        'exams' => array_map(fn($x) => ['id' => $x['id'], 'name' => $x['name'], 'full' => $x['full_name'], 'stream' => $x['stream_id'], 'level' => $x['level'], 'mode' => $x['mode'], 'applyBy' => $x['apply_by'], 'examDate' => $x['exam_date'], 'result' => $x['result']], $rows('SELECT * FROM exams ORDER BY sort_order')),
+        'cities' => array_map(fn($c) => ['name' => $c['name'], 'img' => $c['image']], $rows('SELECT * FROM cities ORDER BY sort_order')),
+        'partners' => $partners,
+        'news' => array_map(fn($n) => ['title' => $n['title'], 'tag' => $n['tag'], 'date' => $n['date_label'], 'college' => $n['university_id']], $rows('SELECT * FROM news ORDER BY sort_order, id')),
+        'reviews' => array_map(fn($r) => ['name' => $r['name'], 'college' => $r['university_id'], 'course' => $r['course'], 'rating' => (float) $r['rating'], 'text' => $r['review_text']], $rows('SELECT * FROM reviews ORDER BY created_at DESC')),
+    ];
+}
+
 /* ---------- Site data ---------- */
 function site(): array {
     static $EP = null;
     if ($EP !== null) return $EP;
-    $EP = require __DIR__ . '/data.php';
+    $db = db();
+    $EP = $db ? load_from_db($db) : require __DIR__ . '/data.php';
     $courseMeta = [];
     foreach ($EP['courses'] as $c) $courseMeta[$c['name']] = $c;
     $EP['colleges'] = [];
