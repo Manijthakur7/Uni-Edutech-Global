@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Website Enquiries | Uni Edutech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="page-banner">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Home</a> › Enquiries</div>
+    <h1>Website Enquiries</h1>
+    <p>Every enquiry from the Apply Now, Brochure and Counselling forms. Each one is also sent to the CRM as a Website lead; the CRM column shows whether that worked.</p>
+  </div>
+</section>
+
+<main class="container section">
+  <div class="list-bar"><b id="leadCount"></b>
+    <div class="cc-foot"><button class="btn btn-ghost btn-sm" id="clearLeads" hidden>Clear this browser</button><button class="btn btn-accent btn-sm" id="exportLeads">⤓ Download CSV for CRM import</button></div></div>
+  <div class="table-wrap card"><table class="leads-table"><thead><tr><th>Date</th><th>Name</th><th>Mobile</th><th>Email</th><th>City</th><th>Course</th><th>College</th><th>Form</th><th>CRM</th></tr></thead><tbody id="leadRows"></tbody></table></div>
+  <form class="card" id="adminLogin" hidden style="max-width:420px;padding:20px;margin:0 auto 18px"><h3 style="margin-top:0">Admin sign-in</h3>
+    <label>Admin password<input type="password" name="pw" required autocomplete="current-password"></label>
+    <button class="btn btn-primary btn-block" style="margin-top:12px">Show enquiries</button><p class="form-msg err" id="loginMsg" role="alert"></p></form>
+  <p class="muted small" style="margin-top:14px" id="storageNote"></p>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>
+EP.onReady(() => {
+  const { $, esc } = EP.ui;
+  const SERVER = location.protocol.startsWith('http');
+  let pw = ''; try { pw = sessionStorage.getItem('ue_admin') || ''; } catch (e){}
+  let leads = [], fromServer = false;
+  const local = () => { try { return JSON.parse(localStorage.getItem('ep_leads') || '[]'); } catch (e) { return []; } };
+  const auth = () => ({ Authorization: 'Basic ' + btoa('admin:' + pw) });
+  const CRM = { created: ['green', 'Sent'], merged: ['green', 'Added to existing lead'], failed: ['orange', 'Not sent'], not_configured: ['', 'CRM not connected'] };
+
+  async function load(){
+    if (SERVER){
+      try {
+        const r = await fetch('/api/enquiries', { headers: auth() });
+        if (r.status === 401){ const j = await r.json(); $('#adminLogin').hidden = false; $('#loginMsg').textContent = pw ? (j.error && j.error.message) || 'Wrong password.' : ''; leads = []; return draw(); }
+        if (r.ok){ const j = await r.json(); leads = j.data.items; fromServer = true; $('#adminLogin').hidden = true;
+          $('#storageNote').textContent = j.data.storage === 'file' ? 'Saved on the website server (admission-website/data/enquiries.jsonl).' : 'Saved in the website’s online storage.'; return draw(); }
+        if (r.status === 503){ $('#adminLogin').hidden = true; leads = local().slice().reverse(); $('#clearLeads').hidden = false;
+          $('#storageNote').textContent = 'Online storage is not set up yet, so only enquiries saved in this browser are shown. In Vercel: project → Storage → Upstash for Redis → Connect, then deploy again.'; return draw(); }
+      } catch (e){ /* server not reachable: fall back to this browser */ }
+    }
+    leads = local().slice().reverse(); fromServer = false; $('#clearLeads').hidden = false;
+    $('#storageNote').textContent = 'The website server is not running, so this list only shows enquiries saved in this browser. Start it with start-admission-website.cmd.';
+    draw();
+  }
+  function draw(){
+    $('#leadCount').textContent = `${leads.length} enquir${leads.length === 1 ? 'y' : 'ies'}`;
+    $('#leadRows').innerHTML = leads.map(l => { const c = l.crm && CRM[l.crm.status];
+      return `<tr><td>${esc(new Date(l.at).toLocaleString('en-IN'))}</td><td><b>${esc(l.name)}</b></td><td>${esc(l.mobile)}</td><td>${esc(l.email || '—')}</td><td>${esc(l.city || '—')}</td><td>${esc(l.course)}</td><td>${esc(l.college ? ((EP.colleges.find(x => x.id === l.college) || {}).name || l.college) : '—')}</td><td><span class="badge blue">${esc(l.type)}</span></td>
+      <td>${c ? `<span class="badge ${c[0]}" title="${esc(l.crm.error || '')}">${esc(c[1])}</span>` : '<span class="muted">—</span>'}</td></tr>`; }).join('')
+      || '<tr><td colspan="9" class="muted" style="text-align:center;padding:40px">No enquiries yet. Submit an Apply Now or Counselling form on the site to see it here.</td></tr>';
+  }
+  $('#adminLogin').addEventListener('submit', (e) => { e.preventDefault(); pw = e.target.pw.value; try { sessionStorage.setItem('ue_admin', pw); } catch (x){} load(); });
+  // Column names match the CRM Lead Import header dictionary, so mapping is automatic
+  $('#exportLeads').addEventListener('click', () => {
+    if (!leads.length){ EP.ui.toast('There are no enquiries to download yet.'); return; }
+    const uni = (l) => l.college ? ((EP.colleges.find(x => x.id === l.college) || {}).name || l.college) : '';
+    const cols = [['Student Name', l => l.name], ['Mobile', l => l.mobile], ['Email', l => l.email], ['Lead Source', () => 'Website'], ['University', uni], ['Course', l => l.course], ['City', l => l.city], ['Remarks', l => `${l.type} via website on ${new Date(l.at).toLocaleDateString('en-IN')}`]];
+    const cell = (v) => { let s = String(v == null ? '' : v); if (/^[=+\-@]/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const csv = [cols.map(c => c[0]).join(',')].concat(leads.map(l => cols.map(c => cell(c[1](l))).join(','))).join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv' }));
+    a.download = `website_enquiries_${new Date().toISOString().slice(0, 10)}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  $('#clearLeads').addEventListener('click', () => { if (!fromServer && confirm('Delete the enquiries stored in this browser?')){ localStorage.removeItem('ep_leads'); load(); } });
+  load();
+});
+</script>
+</body>
+</html>
