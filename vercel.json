@@ -1,24 +1,12 @@
 {
-  "cleanUrls": false,
-  "rewrites": [
-    { "source": "/api/:path*", "destination": "/api/index?__path=:path*" }
-  ],
   "functions": {
-    "api/index.js": { "includeFiles": "{js/data.js,lib/**}", "maxDuration": 10 }
+    "api/index.php": { "runtime": "vercel-php@0.9.0", "maxDuration": 10 }
   },
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
-      ]
-    },
-    {
-      "source": "/leads.html",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
-    }
+  "routes": [
+    { "src": "/(.*)", "headers": { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin", "Permissions-Policy": "camera=(), microphone=(), geolocation=()" }, "continue": true },
+    { "src": "/api/_app(/.*)?", "status": 404 },
+    { "src": "/(router\\.php|\\.env.*|data/.*)", "status": 404 },
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/api/index.php" }
   ]
 }
