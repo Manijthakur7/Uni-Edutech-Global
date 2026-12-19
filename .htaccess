@@ -1,14 +1,16 @@
 # Uni Edutech website on Apache / cPanel hosting (Hostinger, GoDaddy, BigRock …)
 Options -Indexes
+DirectoryIndex index.php
+ErrorDocument 404 /404.php
 RewriteEngine On
 
 # Pass the admin sign-in header through to PHP (needed on many shared hosts)
 RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
-# Never serve code, settings, saved data or the database file directly
-RewriteRule ^(api/_app|database|tools|data)(/|$) - [F,L]
+# Never serve shared code, settings, saved data or the database file directly
+RewriteRule ^(includes|database|tools|data)(/|$) - [F,L]
 RewriteRule ^(\.env.*|router\.php|vercel\.json|README\.txt)$ - [F,L]
 
-# Images, styles and scripts are served as files; everything else goes to the PHP entry point
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteRule ^ api/index.php [QSA,L]
+# The JSON API and old .html links go to the API entry point
+RewriteRule ^api/ api/index.php [QSA,L]
+RewriteRule ^(index|colleges|college|compare|exams|leads)\.html$ api/index.php [QSA,L]

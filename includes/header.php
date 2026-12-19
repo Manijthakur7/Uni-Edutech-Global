@@ -1,6 +1,6 @@
 <?php
 /* Site header: <head>, top bar (logo, search, Talk to an Expert, phone, login) and the main menu.
-   Included at the top of every page by render_page(). Uses: $EP, $title, $description, $active. */
+   Printed at the top of every page by page_start() in includes/bootstrap.php. Uses: $EP, $title, $description, $active. */
 defined('UE_APP') || exit;
 $brand = $EP['brand'];
 $on = fn(string $page) => $active === $page ? ' class="active"' : '';

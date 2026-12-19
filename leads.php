@@ -1,6 +1,22 @@
 <?php
+/* Enquiries (admin only): sign in with user name "admin" and the ADMIN_PASSWORD from .env */
+require_once __DIR__ . '/includes/init.php';
+$EP = site();
+header('X-Robots-Tag: noindex, nofollow');
+$store = new Store();
+if (!is_admin()) {
+    if ($store->limited('admin:' . client_ip(), 20)) { http_response_code(429); exit('Too many attempts. Please wait a minute.'); }
+    header('WWW-Authenticate: Basic realm="Uni Edutech admin", charset="UTF-8"');
+    http_response_code(401);
+    exit(env('ADMIN_PASSWORD') ? 'Admin password required. Sign in with user name "admin".' : 'Set ADMIN_PASSWORD in .env to open the Enquiries page.');
+}
+$enquiries = $store->ready() ? $store->all() : [];
+$storageKind = $store->kind;
+if (($_GET['format'] ?? '') === 'csv') { enquiries_csv($enquiries); exit; }
+page_start(['title' => 'Website Enquiries | ' . $EP['brand']['name'], 'noindex' => true]);
+?>
+<?php
 /* Enquiries (admin). The front controller has already checked the admin password (HTTP Basic). Uses $enquiries, $storageKind. */
-defined('UE_APP') || exit;
 $crmLabels = ['created' => ['green', 'Sent'], 'merged' => ['green', 'Added to existing lead'], 'failed' => ['orange', 'Not sent'], 'not_configured' => ['', 'CRM not connected']];
 ?>
 <section class="page-banner">
@@ -27,3 +43,5 @@ $crmLabels = ['created' => ['green', 'Sent'], 'merged' => ['green', 'Added to ex
   </tbody></table></div>
   <p class="muted small" style="margin-top:14px"><?= ['file' => 'Saved on this computer (data/enquiries.jsonl).', 'mysql' => 'Saved in the MySQL database (table enquiries).', 'upstash-redis' => 'Saved in the website’s online storage (Upstash Redis).'][$storageKind] ?? '' ?></p>
 </main>
+
+<?php page_end();

@@ -1,6 +1,11 @@
 <?php
+/* Home page. */
+require_once __DIR__ . '/includes/init.php';
+$EP = site();
+page_start();
+?>
+<?php
 /* Home page. Tabbed sections are all rendered here; js/site.js only switches which panel shows. */
-defined('UE_APP') || exit;
 $cols = $EP['colleges'];
 $streams = offered_streams();
 $totalCourses = array_sum(array_map(fn($c) => count($c['courses']), $cols));
@@ -154,3 +159,5 @@ $examStreams = array_values(array_filter($EP['streams'], fn($s) => (bool) array_
   </section>
   <?php endif; ?>
 </main>
+
+<?php page_end();

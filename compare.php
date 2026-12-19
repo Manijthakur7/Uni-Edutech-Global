@@ -1,7 +1,13 @@
 <?php
+/* Compare up to 3 universities: compare.php?ids=lpu,bennett */
+require_once __DIR__ . '/includes/init.php';
+$EP = site();
+page_start(['active' => 'compare', 'title' => 'Compare Colleges – Fees, Placements | ' . $EP['brand']['name'],
+    'description' => 'Compare up to 3 universities side by side on fees, placements, courses and approvals.']);
+?>
+<?php
 /* Compare up to 3 universities side by side (?ids=lpu,shoolini). Built here in PHP; picking or
    removing a college just reloads the page with a new ?ids= list (js/site.js). */
-defined('UE_APP') || exit;
 $ids = array_values(array_unique(array_filter(explode(',', (string) ($_GET['ids'] ?? '')), fn($id) => college($id) !== null)));
 $ids = array_slice($ids, 0, 3);
 $slots = [college($ids[0] ?? null), college($ids[1] ?? null), college($ids[2] ?? null)];
@@ -55,3 +61,5 @@ $rows = [
   </table></div>
   <div style="text-align:center;margin-top:20px"><button class="btn btn-accent" data-enquire="compare">Still confused? Talk to an expert</button></div>
 </main>
+
+<?php page_end();

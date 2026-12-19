@@ -1,6 +1,14 @@
 <?php
+/* One university: college.php?id=lpu */
+require_once __DIR__ . '/includes/init.php';
+$EP = site();
+$c = college($_GET['id'] ?? '');
+if (!$c) not_found('College not found');
+page_start(['title' => "{$c['name']}, {$c['city']} – Courses, Fees, Admission {$c['session']}, Placements | {$EP['brand']['name']}",
+    'description' => mb_substr($c['about'], 0, 160)]);
+?>
+<?php
 /* One university: highlights, courses & fees, admission, placements, reviews, similar colleges. Uses $c. */
-defined('UE_APP') || exit;
 $pl = $c['placement'];
 $similar = array_slice(array_values(array_filter($EP['colleges'], fn($x) => $x['id'] !== $c['id'] && array_intersect($x['streams'], $c['streams']))), 0, 4);
 $reviews = array_values(array_filter($EP['reviews'], fn($r) => $r['college'] === $c['id']));
@@ -87,3 +95,5 @@ $highLabel = $pl['highLabel'] ?? 'Highest package';
     </aside>
   </div>
 </main>
+
+<?php page_end();

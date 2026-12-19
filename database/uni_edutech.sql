@@ -1,5 +1,5 @@
 -- Uni Edutech admission website: database (MySQL 5.7+ / MariaDB 10.3+)
--- Generated 2026-12-19 07:43 UTC from api/_app/data.php. Import into an empty database.
+-- Generated 2026-12-19 08:22 UTC from includes/data.php. Import into an empty database.
 -- University facts and fees come from each university's official website; confirm fees before quoting them.
 
 SET NAMES utf8mb4;

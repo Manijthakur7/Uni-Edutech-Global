@@ -1,6 +1,12 @@
 <?php
+/* Entrance exams with tentative dates. */
+require_once __DIR__ . '/includes/init.php';
+$EP = site();
+page_start(['active' => 'exams', 'title' => 'Entrance Exams 2027 – Dates, Pattern, Colleges | ' . $EP['brand']['name'],
+    'description' => 'Key dates for JEE Main, NEET UG, CAT, CUET UG, CLAT and other entrance exams, and colleges that accept them.']);
+?>
+<?php
 /* Entrance exams with tentative dates and the partner colleges that accept each one. */
-defined('UE_APP') || exit;
 $examStreams = array_values(array_filter($EP['streams'], fn($s) => (bool) array_filter($EP['exams'], fn($x) => $x['stream'] === $s['id'])));
 ?>
 <section class="page-banner">
@@ -35,3 +41,5 @@ $examStreams = array_values(array_filter($EP['streams'], fn($s) => (bool) array_
     <?php endforeach; ?>
   </div>
 </main>
+
+<?php page_end();

@@ -3,20 +3,30 @@ UNI EDUTECH – ADMISSION WEBSITE (PHP + MySQL)
 
 Contents
 --------
-  api/index.php                 Entry point: every page and the JSON API go through here
-  api/_app/partials/header.php  Header (logo, search, Talk to an Expert, phone, menu) – shared by all pages
-  api/_app/partials/footer.php  Footer, contact strip and the enquiry form popup – shared by all pages
-  api/_app/pages/*.php          One file per page: home, colleges, college, compare, exams, leads (admin), not-found
-  api/_app/data.php             Built-in data (used when no database is configured)
-  api/_app/bootstrap.php        Settings, database connection and helpers
-  api/_app/api.php              JSON API          api/_app/storage.php   Where enquiries are saved
+  PAGES (main folder)
+  index.php                     Home page
+  colleges.php                  College list with filters and sorting
+  college.php                   One university  (college.php?id=lpu)
+  compare.php                   Compare up to 3 universities  (compare.php?ids=lpu,bennett)
+  exams.php                     Entrance exams
+  leads.php                     Enquiries – admin only (user: admin, password: ADMIN_PASSWORD)
+  404.php                       Page not found
+
+  SHARED PARTS (includes folder)
+  includes/header.php           Header (logo, search, phone, Talk to an Expert, menu) – used by every page
+  includes/footer.php           Footer, contact strip and the enquiry form popup – used by every page
+  includes/data.php             Built-in data (used when no database is configured)
+  includes/bootstrap.php        Settings, database connection, helpers, page_start()/page_end()
+  includes/init.php             Loaded first by every page
+  includes/api.php              JSON API          includes/storage.php   Where enquiries are saved
+  api/index.php                 Entry point for the JSON API (/api/…); on Vercel also for every page
   database/uni_edutech.sql      MySQL database: all tables + current universities, courses, fees, exams, news
   styles.css, js/site.js, images/
   .htaccess                     Rules for Apache / cPanel hosting
   vercel.json                   Settings for Vercel hosting
   router.php                    For running on your own computer
   .env.example                  Settings template (copy to .env)
-  tools/export-sql.php          Rebuilds database/uni_edutech.sql from api/_app/data.php
+  tools/export-sql.php          Rebuilds database/uni_edutech.sql from includes/data.php
 
 Requirements: PHP 8.1 or newer (with pdo_mysql, curl, mbstring), MySQL 5.7+ or MariaDB 10.3+.
 
@@ -37,7 +47,7 @@ Requirements: PHP 8.1 or newer (with pdo_mysql, curl, mbstring), MySQL 5.7+ or M
 -------------------------------------
   Install PHP (e.g.  winget install PHP.PHP.8.5 ), then in this folder run:
       php -S 127.0.0.1:5500 router.php
-  and open http://127.0.0.1:5500.  Without database settings it uses api/_app/data.php and saves
+  and open http://127.0.0.1:5500.  Without database settings it uses includes/data.php and saves
   enquiries in data/enquiries.jsonl.
 
 
@@ -52,7 +62,7 @@ CHANGING INFORMATION
 --------------------
   With a database: edit the tables in phpMyAdmin (universities, university_courses for fees,
   university_facts, news, settings for phone/email/address …). Changes show immediately.
-  Without a database: edit api/_app/data.php.
+  Without a database: edit includes/data.php.
   To turn data.php into a fresh SQL file:  php tools/export-sql.php
 
   Fees, packages and rankings come from each university's official website (some placement figures

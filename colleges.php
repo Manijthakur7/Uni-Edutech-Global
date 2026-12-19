@@ -1,7 +1,13 @@
 <?php
+/* College list with filters (stream, course, city, fees, exam) and sorting. */
+require_once __DIR__ . '/includes/init.php';
+$EP = site();
+page_start(['active' => 'colleges', 'title' => 'Colleges in India – Fees, Placements | ' . $EP['brand']['name'],
+    'description' => 'Filter partner universities by stream, course, city, fees and entrance exam. Compare fees and placements.']);
+?>
+<?php
 /* College listing: filters and sorting are done here in PHP from the URL (?stream=..&course=..);
    js/site.js only re-submits the filter form when a box is ticked. */
-defined('UE_APP') || exit;
 $cols = $EP['colleges'];
 $FEES = [
     'lt1' => ['Below ₹1 Lakh', fn($f) => $f < 100000], '1to3' => ['₹1 – 3 Lakh', fn($f) => $f >= 100000 && $f < 300000],
@@ -130,3 +136,5 @@ $heading = $S['q'] !== '' ? 'Results for “' . $S['q'] . '”' : "$what College
     </div>
   </section>
 </main>
+
+<?php page_end();

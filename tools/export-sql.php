@@ -1,11 +1,11 @@
 <?php
-/* Builds database/uni_edutech.sql (MySQL 5.7+ / MariaDB 10.3+) from api/_app/data.php:
+/* Builds database/uni_edutech.sql (MySQL 5.7+ / MariaDB 10.3+) from includes/data.php:
    all tables plus the current universities, courses, fees, exams, news and settings.
    Run:  php tools/export-sql.php            → MySQL file
          php tools/export-sql.php --sqlite   → SQLite variant (used only for local testing) */
 const UE_APP = true;
 $sqlite = in_array('--sqlite', $argv, true);
-$d = require __DIR__ . '/../api/_app/data.php';
+$d = require __DIR__ . '/../includes/data.php';
 $root = dirname(__DIR__);
 
 $q = function ($v) use ($sqlite): string {
@@ -196,7 +196,7 @@ CREATE TABLE `rate_limits` (
 SQL;
 
 $out = "-- Uni Edutech admission website: database (" . ($sqlite ? 'SQLite' : 'MySQL 5.7+ / MariaDB 10.3+') . ")\n"
-    . "-- Generated " . gmdate('Y-m-d H:i') . " UTC from api/_app/data.php. Import into an empty database.\n"
+    . "-- Generated " . gmdate('Y-m-d H:i') . " UTC from includes/data.php. Import into an empty database.\n"
     . "-- University facts and fees come from each university's official website; confirm fees before quoting them.\n\n"
     . ($sqlite ? "PRAGMA foreign_keys = OFF;\n\n" : "SET NAMES utf8mb4;\nSET FOREIGN_KEY_CHECKS = 0;\n\n");
 foreach (['rate_limits', 'enquiries', 'reviews', 'news', 'university_facts', 'university_courses', 'university_exams', 'university_approvals', 'universities', 'cities', 'course_exams', 'exams', 'courses', 'streams', 'settings'] as $t) $out .= "DROP TABLE IF EXISTS `$t`;\n";

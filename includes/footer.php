@@ -1,6 +1,6 @@
 <?php
 /* Site footer: "Talk to an Expert" strip, footer links, the enquiry form popup and the floating
-   help button. Included at the bottom of every page by render_page(). */
+   help button. Printed at the bottom of every page by page_end() in includes/bootstrap.php. */
 defined('UE_APP') || exit;
 $brand = $EP['brand'];
 $modes = [

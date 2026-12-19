@@ -2,7 +2,7 @@
 /* Uni Edutech: settings, site data and shared helpers for every page and the API. */
 defined('UE_APP') || exit;
 
-const UE_ROOT = __DIR__ . '/../..';          // website root (styles.css, images/, js/)
+const UE_ROOT = __DIR__ . '/..';             // website root (index.php, styles.css, images/, js/)
 
 /* ---------- Settings: environment variables, or a .env file in the website root (local only) ---------- */
 (function () {
@@ -19,7 +19,7 @@ function env(string $key, string $default = ''): string { $v = getenv($key); ret
 /* ---------- Database (optional) ----------
    With DB_HOST + DB_NAME + DB_USER (+ DB_PASS, DB_PORT) set, the site reads universities, courses, fees,
    exams and news from MySQL and saves enquiries there (import database/uni_edutech.sql first).
-   Without them it uses api/_app/data.php. DB_DSN (e.g. sqlite:/path/file.db) is also accepted. */
+   Without them it uses includes/data.php. DB_DSN (e.g. sqlite:/path/file.db) is also accepted. */
 function db(): ?PDO {
     static $pdo = false;
     if ($pdo !== false) return $pdo;
@@ -145,15 +145,29 @@ function place(array $c): string { return e($c['city']) . ($c['city'] !== 'Onlin
 function tel(string $phone): string { return 'tel:' . preg_replace('/\s+/', '', $phone); }
 function q(array $params): string { return http_build_query($params, '', '&amp;', PHP_QUERY_RFC3986); }
 
-/* ---------- Page rendering ---------- */
-function render_page(string $page, array $vars = []): void {
+/* ---------- Page rendering ----------
+   Every page file does:   page_start([...]);  …its own HTML…  page_end();
+   page_start() prints includes/header.php, page_end() prints includes/footer.php. */
+function page_start(array $vars = []): void {
     $EP = site();
     $title = $vars['title'] ?? ($EP['brand']['name'] . ' – Find Colleges, Courses, Exams & Admissions');
     $description = $vars['description'] ?? 'Explore partner universities, compare fees and placements, check entrance exams and get free admission counselling.';
     $active = $vars['active'] ?? '';
-    extract($vars, EXTR_SKIP);
-    header('Content-Type: text/html; charset=utf-8');
-    require __DIR__ . '/partials/header.php';
-    require __DIR__ . "/pages/$page.php";
-    require __DIR__ . '/partials/footer.php';
+    $noindex = !empty($vars['noindex']);
+    if (!headers_sent()) header('Content-Type: text/html; charset=utf-8');
+    require __DIR__ . '/header.php';
+}
+function page_end(): void {
+    $EP = site();
+    require __DIR__ . '/footer.php';
+}
+/* Shows the "not found" page and stops. */
+function not_found(string $message = 'Page not found'): never {
+    http_response_code(404);
+    $EP = site();
+    page_start(['title' => $message . ' | ' . $EP['brand']['name']]);
+    echo '<main class="container section"><div class="card empty"><div class="ico">🏫</div><h3>' . e($message) . '</h3>'
+        . '<p class="muted">The page you\'re looking for isn\'t here.</p><a class="btn btn-primary" href="/colleges.php">Browse all colleges</a></div></main>';
+    page_end();
+    exit;
 }

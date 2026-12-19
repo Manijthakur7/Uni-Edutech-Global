@@ -2,7 +2,7 @@
 /* Site data for Uni Edutech: the admission partner universities (real institutions),
    with facts from their official websites. Exam dates are tentative.
    Edit this file to change universities, fees, packages, news or contact details.
-   Each partner's computed fields (streams, lowest fee, "about" text, rank) are built in _app/bootstrap.php. */
+   Each partner's computed fields (streams, lowest fee, "about" text, rank) are built in includes/bootstrap.php. */
 defined('UE_APP') || exit;
 
 return [

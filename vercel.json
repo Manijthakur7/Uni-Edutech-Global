@@ -4,8 +4,9 @@
   },
   "routes": [
     { "src": "/(.*)", "headers": { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin", "Permissions-Policy": "camera=(), microphone=(), geolocation=()" }, "continue": true },
-    { "src": "/api/_app(/.*)?", "status": 404 },
-    { "src": "/(router\\.php|\\.env.*|\\.htaccess|README\\.txt|data/.*|database/.*|tools/.*)", "status": 404 },
+    { "src": "/(includes|database|tools|data)(/.*)?", "status": 404 },
+    { "src": "/(router\\.php|\\.env.*|\\.htaccess|README\\.txt|vercel\\.json)", "status": 404 },
+    { "src": "/(.*\\.php)?", "dest": "/api/index.php" },
     { "handle": "filesystem" },
     { "src": "/(.*)", "dest": "/api/index.php" }
   ]
