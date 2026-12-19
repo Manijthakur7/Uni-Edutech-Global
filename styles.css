@@ -453,3 +453,5 @@ body:has(.cmp-tray.show) .float-help { bottom: 86px; }
 
 /* Honeypot field for bots: hidden from people and screen readers */
 .hp-field { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
+.modal-call { font-size: .88rem; margin: -4px 0 12px; color: var(--muted); }
+.modal-call a { color: var(--accent-dark); white-space: nowrap; }

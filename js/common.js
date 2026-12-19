@@ -118,6 +118,7 @@
       <div class="modal-side"><h4>Why register with ${esc(EP.brand.name)}?</h4><ul><li>✔ Free expert counselling</li><li>✔ Direct admission support</li><li>✔ Scholarship &amp; loan guidance</li><li>✔ Application deadline alerts</li></ul></div>
       <form class="modal-form" id="mForm" novalidate>
         <h3 id="mTitle"></h3><p class="muted" id="mSub"></p>
+        <p class="modal-call">Prefer to talk now? Call our expert: <a href="tel:${EP.brand.phone.replace(/\s/g, '')}"><b>📞 ${esc(EP.brand.phone)}</b></a></p>
         <div class="f-row"><label>Full Name<input name="name" required minlength="2" placeholder="Enter your name"></label></div>
         <div class="f-row two"><label>Mobile<input name="mobile" type="tel" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" placeholder="10-digit mobile"></label>
           <label>Email<input name="email" type="email" placeholder="you@example.com"></label></div>
