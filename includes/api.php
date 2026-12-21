@@ -21,8 +21,34 @@ function client_ip(): string {
     $fwd = env('VERCEL') ? trim(explode(',', $_SERVER['HTTP_X_FORWARDED_FOR'] ?? '')[0]) : '';
     return $fwd ?: ($_SERVER['REMOTE_ADDR'] ?? 'unknown');
 }
+function is_https(): bool {
+    return (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || ($_SERVER['SERVER_PORT'] ?? '') === '443'
+        || strtolower($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+}
+function is_local_request(): bool { return in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true) && !env('VERCEL'); }
+
+/* The admin password must be at least 12 characters; a shorter one switches the admin pages off. */
+const ADMIN_MIN_LENGTH = 12;
+const ADMIN_MAX_FAILS = 10;          // wrong passwords allowed per IP address …
+const ADMIN_LOCK_SECONDS = 900;      // … within 15 minutes
+function admin_password(): string { $pw = env('ADMIN_PASSWORD'); return strlen($pw) >= ADMIN_MIN_LENGTH ? $pw : ''; }
+function admin_setup_message(): string {
+    return env('ADMIN_PASSWORD') === '' ? 'Set ADMIN_PASSWORD to open the admin pages.'
+        : 'ADMIN_PASSWORD is too short. Use at least ' . ADMIN_MIN_LENGTH . ' characters.';
+}
+/* Checks the admin sign-in. Returns 'ok', 'https' (must use https), 'locked', 'off' (no password set) or 'denied'. */
+function admin_check(Store $store): string {
+    if (!is_https() && !is_local_request()) return 'https';
+    if (admin_password() === '') return 'off';
+    $key = 'adminfail:' . client_ip();
+    if ($store->limited($key, ADMIN_MAX_FAILS - 1, ADMIN_LOCK_SECONDS, false)) return 'locked';
+    if (is_admin()) return 'ok';
+    $sent = isset($_SERVER['PHP_AUTH_USER']) || ($_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '') !== '';
+    if ($sent) $store->limited($key, ADMIN_MAX_FAILS, ADMIN_LOCK_SECONDS);   // count only real wrong attempts
+    return 'denied';
+}
 function is_admin(): bool {
-    $pw = env('ADMIN_PASSWORD');
+    $pw = admin_password();
     if ($pw === '') return false;
     $user = $_SERVER['PHP_AUTH_USER'] ?? null; $pass = $_SERVER['PHP_AUTH_PW'] ?? null;
     if ($user === null && preg_match('/^Basic\s+(.+)$/i', $_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '', $m)) {
@@ -98,7 +124,10 @@ function handle_api(string $path, Store $store): void {
         if ($store->limited('api:' . client_ip(), 120)) { fail(429, 'Too many requests.'); return; }
         $method = $_SERVER['REQUEST_METHOD'];
         $EP = site();
-        if ($method === 'GET' && $path === '/api/health') { ok(['status' => 'ok', 'storage' => $store->kind, 'crm' => env('CRM_URL') && env('WEBSITE_API_KEY') ? 'connected' : 'not_configured', 'php' => PHP_VERSION]); return; }
+        if ($method === 'GET' && $path === '/api/health') {
+            // Set-up details only for the signed-in admin; everyone else just sees that the site is up
+            ok(is_admin() ? ['status' => 'ok', 'storage' => $store->kind, 'crm' => env('CRM_URL') && env('WEBSITE_API_KEY') ? 'connected' : 'not_configured'] : ['status' => 'ok']); return;
+        }
 
         if ($method === 'GET' && $path === '/api/universities') {
             $q = strtolower(trim($_GET['q'] ?? '')); $stream = $_GET['stream'] ?? ''; $city = $_GET['city'] ?? ''; $course = strtolower($_GET['course'] ?? '');
@@ -126,6 +155,8 @@ function handle_api(string $path, Store $store): void {
         if ($method === 'POST' && $path === '/api/enquiries') {
             $origin = $_SERVER['HTTP_ORIGIN'] ?? ''; $host = $_SERVER['HTTP_HOST'] ?? '';
             if ($origin !== '' && $origin !== "http://$host" && $origin !== "https://$host") { fail(403, 'Cross-site request blocked.'); return; }
+            // Only JSON is accepted: plain HTML forms on other websites cannot send it
+            if (!str_starts_with(strtolower($_SERVER['CONTENT_TYPE'] ?? ''), 'application/json')) { fail(415, 'Send the enquiry as JSON.'); return; }
             if (!$store->ready()) { fail(503, 'Enquiry storage is not set up yet.', ['code' => 'STORAGE_NOT_CONFIGURED']); return; }
             if ($store->limited('enq:' . client_ip(), 10)) { fail(429, 'Too many enquiries. Please try again in a minute.'); return; }
             $raw = file_get_contents('php://input', false, null, 0, 8192);
@@ -140,10 +171,11 @@ function handle_api(string $path, Store $store): void {
         }
 
         if ($method === 'GET' && ($path === '/api/enquiries' || $path === '/api/enquiries.csv')) {
-            if (!is_admin()) {
-                if ($store->limited('admin:' . client_ip(), 20)) { fail(429, 'Too many attempts. Please wait a minute.'); return; }
-                fail(401, env('ADMIN_PASSWORD') ? 'Admin password required.' : 'Set ADMIN_PASSWORD to use the admin API.', ['code' => 'AUTH_REQUIRED']); return;
-            }
+            $auth = admin_check($store);
+            if ($auth === 'https') { fail(403, 'Use https:// for the admin API.'); return; }
+            if ($auth === 'locked') { fail(429, 'Too many wrong passwords. Try again in 15 minutes.'); return; }
+            if ($auth === 'off') { fail(401, admin_setup_message(), ['code' => 'AUTH_REQUIRED']); return; }
+            if ($auth !== 'ok') { header('WWW-Authenticate: Basic realm="Uni Edutech admin", charset="UTF-8"'); fail(401, 'Admin password required.', ['code' => 'AUTH_REQUIRED']); return; }
             if (!$store->ready()) { fail(503, 'Enquiry storage is not set up yet.', ['code' => 'STORAGE_NOT_CONFIGURED']); return; }
             $list = $store->all();
             if ($path === '/api/enquiries') ok(['count' => count($list), 'storage' => $store->kind, 'items' => $list]); else enquiries_csv($list);

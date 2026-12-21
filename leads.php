@@ -3,12 +3,20 @@
 require_once __DIR__ . '/includes/init.php';
 $EP = site();
 header('X-Robots-Tag: noindex, nofollow');
+header('Cache-Control: no-store, private');
 $store = new Store();
-if (!is_admin()) {
-    if ($store->limited('admin:' . client_ip(), 20)) { http_response_code(429); exit('Too many attempts. Please wait a minute.'); }
-    header('WWW-Authenticate: Basic realm="Uni Edutech admin", charset="UTF-8"');
-    http_response_code(401);
-    exit(env('ADMIN_PASSWORD') ? 'Admin password required. Sign in with user name "admin".' : 'Set ADMIN_PASSWORD in .env to open the Enquiries page.');
+switch (admin_check($store)) {
+    case 'ok': break;
+    case 'https':   // the password must never travel over plain http
+        header('Location: https://' . ($_SERVER['HTTP_HOST'] ?? '') . '/leads.php', true, 301); exit;
+    case 'locked':
+        http_response_code(429); header('Content-Type: text/plain; charset=utf-8'); exit('Too many wrong passwords. Try again in 15 minutes.');
+    case 'off':
+        http_response_code(401); header('Content-Type: text/plain; charset=utf-8'); exit(admin_setup_message() . ' (in .env or the hosting settings)');
+    default:
+        header('WWW-Authenticate: Basic realm="Uni Edutech admin", charset="UTF-8"');
+        http_response_code(401); header('Content-Type: text/plain; charset=utf-8');
+        exit('Admin password required. Sign in with user name "admin".');
 }
 $enquiries = $store->ready() ? $store->all() : [];
 $storageKind = $store->kind;

@@ -30,7 +30,11 @@ final class Store {
         }
         if ($this->kind === 'upstash-redis') { $this->redis([['LPUSH', self::KEY, json_encode($rec, JSON_UNESCAPED_UNICODE)], ['LTRIM', self::KEY, '0', (string) (self::MAX_KEPT - 1)]]); return; }
         if ($this->kind === 'file') {
-            if (!is_dir(dirname($this->file))) mkdir(dirname($this->file), 0770, true);
+            $dir = dirname($this->file);
+            if (!is_dir($dir)) mkdir($dir, 0770, true);
+            // Student details must never be downloadable, even if the main .htaccess rules are not active
+            if (!is_file("$dir/.htaccess")) @file_put_contents("$dir/.htaccess", "<IfModule mod_authz_core.c>\n  Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n  Deny from all\n</IfModule>\n");
+            if (!is_file("$dir/index.html")) @file_put_contents("$dir/index.html", '');
             file_put_contents($this->file, json_encode($rec, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
             return;
         }
@@ -56,27 +60,31 @@ final class Store {
         return [];
     }
 
-    /** True when $key has been used more than $max times in the current minute. */
-    public function limited(string $key, int $max): bool {
-        $bucket = $key . ':' . intdiv(time(), 60);
+    /** Counts one use of $key and returns true when it has been used more than $max times in the current
+        $window seconds. With $add = false it only checks the count without adding to it. */
+    public function limited(string $key, int $max, int $window = 60, bool $add = true): bool {
+        $bucket = $key . ':' . $window . ':' . intdiv(time(), $window);
         if ($this->kind === 'mysql') {
             $db = db(); $b = mb_substr($bucket, 0, 120);
-            if (random_int(1, 50) === 1) $db->prepare('DELETE FROM rate_limits WHERE expires_at < ?')->execute([time()]);
-            $up = $db->prepare('UPDATE rate_limits SET hits = hits + 1 WHERE bucket = ?'); $up->execute([$b]);
-            if ($up->rowCount() === 0) {
-                try { $db->prepare('INSERT INTO rate_limits (bucket, hits, expires_at) VALUES (?, 1, ?)')->execute([$b, time() + 120]); }
-                catch (PDOException $e) { $up->execute([$b]); }   // another request inserted it first
+            if ($add) {
+                if (random_int(1, 50) === 1) $db->prepare('DELETE FROM rate_limits WHERE expires_at < ?')->execute([time()]);
+                $up = $db->prepare('UPDATE rate_limits SET hits = hits + 1 WHERE bucket = ?'); $up->execute([$b]);
+                if ($up->rowCount() === 0) {
+                    try { $db->prepare('INSERT INTO rate_limits (bucket, hits, expires_at) VALUES (?, 1, ?)')->execute([$b, time() + 2 * $window]); }
+                    catch (PDOException $e) { $up->execute([$b]); }   // another request inserted it first
+                }
             }
             $st = $db->prepare('SELECT hits FROM rate_limits WHERE bucket = ?'); $st->execute([$b]);
             return (int) $st->fetchColumn() > $max;
         }
         if ($this->kind === 'upstash-redis') {
-            [$n] = $this->redis([['INCR', 'ue:rl:' . $bucket], ['EXPIRE', 'ue:rl:' . $bucket, '120']]);
+            $k = 'ue:rl:' . $bucket;
+            [$n] = $add ? $this->redis([['INCR', $k], ['EXPIRE', $k, (string) (2 * $window)]]) : $this->redis([['GET', $k]]);
             return (int) $n > $max;
         }
         $f = sys_get_temp_dir() . '/ue-rl-' . md5($bucket);
-        $n = (int) @file_get_contents($f) + 1;
-        @file_put_contents($f, (string) $n, LOCK_EX);
+        $n = (int) @file_get_contents($f) + ($add ? 1 : 0);
+        if ($add) @file_put_contents($f, (string) $n, LOCK_EX);
         return $n > $max;
     }
 

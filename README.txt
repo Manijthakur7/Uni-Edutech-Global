@@ -68,6 +68,20 @@ CHANGING INFORMATION
   Fees, packages and rankings come from each university's official website (some placement figures
   are from third-party sites and are labelled as such on the page). Re-check them every admission session.
 
+SECURITY
+--------
+  - ADMIN_PASSWORD must be at least 12 characters (letters, numbers and symbols). A shorter one keeps
+    the Enquiries page switched off. After 10 wrong passwords an address is locked out for 15 minutes.
+  - The Enquiries page only opens over https:// (http is redirected). Turn on SSL in cPanel (AutoSSL).
+    .htaccess sends every visitor to https; if the site shows "too many redirects", see the note in .htaccess.
+  - The includes, database, tools and data folders, .env and the .sql file can never be opened from a browser.
+    If your host is not Apache/LiteSpeed (e.g. plain nginx), ask them to block these folders and .env.
+  - Every page sends security headers (Content-Security-Policy, X-Frame-Options, HSTS on https) and PHP
+    errors are never shown to visitors.
+  - Enquiry forms are protected against spam (hidden trap field, 10 per minute per address) and only
+    accept requests from this website.
+  - Never upload or share your real .env file. Keep PHP updated (8.1 or newer).
+
 DATABASE TABLES
 ---------------
   settings              brand name, tagline, phone, email, address, admission session

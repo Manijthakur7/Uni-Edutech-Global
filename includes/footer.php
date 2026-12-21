@@ -55,7 +55,7 @@ $clientData = [
   </div>
 </div>
 
-<script>window.UE = <?= json_encode($clientData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script>
+<script nonce="<?= CSP_NONCE ?>">window.UE = <?= json_encode($clientData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script>
 <script src="/js/site.js" defer></script>
 </body>
 </html>

@@ -1,16 +1,43 @@
-# Uni Edutech website on Apache / cPanel hosting (Hostinger, GoDaddy, BigRock …)
+# Uni Edutech website on Apache / LiteSpeed / cPanel hosting (Hostinger, GoDaddy, BigRock …)
 Options -Indexes
 DirectoryIndex index.php
 ErrorDocument 404 /404.php
-RewriteEngine On
+ServerSignature Off
 
-# Pass the admin sign-in header through to PHP (needed on many shared hosts)
-RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+# Never serve settings, the database file, saved enquiries or notes (works even without mod_rewrite)
+<FilesMatch "(^\.|\.(env|sql|jsonl|log|md|bak|zip)$|^(router\.php|vercel\.json|README\.txt)$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Deny from all
+  </IfModule>
+</FilesMatch>
 
-# Never serve shared code, settings, saved data or the database file directly
-RewriteRule ^(includes|database|tools|data)(/|$) - [F,L]
-RewriteRule ^(\.env.*|router\.php|vercel\.json|README\.txt)$ - [F,L]
+# Security headers for images, styles and scripts too (the PHP pages send their own)
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always unset X-Powered-By
+</IfModule>
 
-# The JSON API and old .html links go to the API entry point
-RewriteRule ^api/ api/index.php [QSA,L]
-RewriteRule ^(index|colleges|college|compare|exams|leads)\.html$ api/index.php [QSA,L]
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Always use https (needs an SSL certificate – cPanel's free AutoSSL is enough).
+  # If the site shows "too many redirects", put a # in front of the next two lines.
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Pass the admin sign-in header through to PHP (needed on many shared hosts)
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+  # Never serve shared code, settings, saved data or the database file directly
+  RewriteRule ^(includes|database|tools|data)(/|$) - [F,L]
+
+  # The JSON API and old .html links go to the API entry point
+  RewriteRule ^api/ api/index.php [QSA,L]
+  RewriteRule ^(index|colleges|college|compare|exams|leads)\.html$ api/index.php [QSA,L]
+</IfModule>
