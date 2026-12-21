@@ -13,7 +13,7 @@ return [
     'email' => 'info@example.com',
     'address' => 'Your office address, City, State'
   ],
-  'admissionSession' => '2026-27',
+  'admissionSession' => '2027-28',
   'streams' => [
     ['id' => 'engineering', 'name' => 'Engineering', 'icon' => '⚙️'],
     ['id' => 'management', 'name' => 'Management', 'icon' => '📊'],
@@ -408,20 +408,20 @@ return [
   ],
   'news' => [
     [
-      'title' => 'Admission Session 2026-27: apply to Lovely Professional University (LPU) through Uni Edutech counsellors',
-      'tag' => 'Admission 2026-27',
+      'title' => 'Admission Session 2027-28: apply to Lovely Professional University (LPU) through Uni Edutech counsellors',
+      'tag' => 'Admission 2027-28',
       'date' => '10 Oct 2026',
       'college' => 'lpu'
     ],
     [
-      'title' => 'Admission Session 2026-27: Shoolini University applications with free counselling',
-      'tag' => 'Admission 2026-27',
+      'title' => 'Admission Session 2027-28: Shoolini University applications with free counselling',
+      'tag' => 'Admission 2027-28',
       'date' => '10 Oct 2026',
       'college' => 'shoolini'
     ],
     [
-      'title' => 'Admission Session 2026-27: Bennett University programmes now on Uni Edutech',
-      'tag' => 'Admission 2026-27',
+      'title' => 'Admission Session 2027-28: Bennett University programmes now on Uni Edutech',
+      'tag' => 'Admission 2027-28',
       'date' => '10 Oct 2026',
       'college' => 'bennett'
     ],

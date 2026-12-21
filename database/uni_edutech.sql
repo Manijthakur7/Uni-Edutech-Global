@@ -1,5 +1,5 @@
 -- Uni Edutech admission website: database (MySQL 5.7+ / MariaDB 10.3+)
--- Generated 2026-12-19 08:22 UTC from includes/data.php. Import into an empty database.
+-- Generated 2026-12-21 06:23 UTC from includes/data.php. Import into an empty database.
 -- University facts and fees come from each university's official website; confirm fees before quoting them.
 
 SET NAMES utf8mb4;
@@ -198,7 +198,7 @@ INSERT INTO `settings` (`setting_key`, `setting_value`) VALUES
   ('phone', '+91 75288 64087'),
   ('email', 'info@example.com'),
   ('address', 'Your office address, City, State'),
-  ('admission_session', '2026-27');
+  ('admission_session', '2027-28');
 
 INSERT INTO `streams` (`id`, `name`, `icon`, `sort_order`) VALUES
   ('engineering', 'Engineering', '⚙️', 1),
@@ -361,9 +361,9 @@ INSERT INTO `university_facts` (`university_id`, `label`, `value`, `sort_order`)
   ('shoolini', 'Admissions helpline', '+91 70180 07000 · admissions@shooliniuniversity.com', 8);
 
 INSERT INTO `news` (`title`, `tag`, `date_label`, `university_id`, `sort_order`) VALUES
-  ('Admission Session 2026-27: apply to Lovely Professional University (LPU) through Uni Edutech counsellors', 'Admission 2026-27', '10 Oct 2026', 'lpu', 1),
-  ('Admission Session 2026-27: Shoolini University applications with free counselling', 'Admission 2026-27', '10 Oct 2026', 'shoolini', 2),
-  ('Admission Session 2026-27: Bennett University programmes now on Uni Edutech', 'Admission 2026-27', '10 Oct 2026', 'bennett', 3),
+  ('Admission Session 2027-28: apply to Lovely Professional University (LPU) through Uni Edutech counsellors', 'Admission 2027-28', '10 Oct 2026', 'lpu', 1),
+  ('Admission Session 2027-28: Shoolini University applications with free counselling', 'Admission 2027-28', '10 Oct 2026', 'shoolini', 2),
+  ('Admission Session 2027-28: Bennett University programmes now on Uni Edutech', 'Admission 2027-28', '10 Oct 2026', 'bennett', 3),
   ('Online MBA, BBA, BCA, MCA and B.Com from Manipal University Jaipur through Online Manipal', 'Online Degrees', '18 Dec 2026', 'online-manipal', 4),
   ('Online MBA, MCA, BBA, B.Com, M.Com and MA from Sikkim Manipal University through Online Manipal', 'Online Degrees', '18 Dec 2026', 'smu-online', 5);
 

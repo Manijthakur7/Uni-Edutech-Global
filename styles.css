@@ -446,7 +446,7 @@ body:has(.cmp-tray.show) .float-help { bottom: 86px; }
   .brand-text b { font-size: 1.1rem; }
 }
 
-/* Admission partner universities, session 2026-27 */
+/* Admission partner universities, session 2027-28 */
 .badge.partner { background: #fff1e6; color: #b4470a; border: 1px solid #f6c89f; font-weight: 700; margin-top: 6px; display: inline-block; }
 .partner-banner { margin: 10px 0 14px; padding: 10px 14px; border-radius: 10px; background: linear-gradient(90deg, #fff4ea, #fffaf4); border: 1px solid #f6c89f; color: #7a3306; font-size: .95rem; }
 .partner-banner a { color: #b4470a; font-weight: 600; }
