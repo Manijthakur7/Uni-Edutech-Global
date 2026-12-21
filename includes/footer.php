@@ -25,7 +25,7 @@ $clientData = [
 <footer class="site-footer"><div class="container foot-grid">
   <div class="foot-brand"><a href="/" class="brand light" aria-label="<?= e($brand['name']) ?> – home"><img class="brand-crest" src="/images/logo-crest.png" alt="" width="54" height="48"><span class="brand-text"><b>UNI EDUTECH</b></span></a>
     <p><?= e($brand['tagline']) ?> Explore colleges, compare courses and fees, and get free admission counselling.</p>
-    <p>📞 <?= e($brand['phone']) ?><br>✉️ <?= e($brand['email']) ?><br>📍 <?= e($brand['address']) ?></p></div>
+    <p>📞 <?= e($brand['phone']) ?><br>✉️ <a href="mailto:<?= e($brand['email']) ?>"><?= e($brand['email']) ?></a><br>📍 <?= e($brand['address']) ?></p></div>
   <div><h5>Top Colleges</h5><?php foreach (array_slice($EP['colleges'], 0, 6) as $fc): ?><a href="/college.php?id=<?= e($fc['id']) ?>"><?= e($fc['name']) ?></a><?php endforeach; ?></div>
   <div><h5>Top Exams</h5><?php foreach (array_slice($EP['exams'], 0, 6) as $x): ?><a href="/exams.php#<?= e($x['id']) ?>"><?= e($x['name']) ?></a><?php endforeach; ?></div>
   <div><h5>Explore</h5><?php foreach (array_slice(offered_streams(), 0, 6) as $s): ?><a href="/colleges.php?stream=<?= e($s['id']) ?>"><?= e($s['name']) ?> Colleges</a><?php endforeach; ?></div>
@@ -40,7 +40,7 @@ $clientData = [
     <div class="modal-side"><h4>Why register with <?= e($brand['name']) ?>?</h4><ul><li>✔ Free expert counselling</li><li>✔ Direct admission support</li><li>✔ Scholarship &amp; loan guidance</li><li>✔ Application deadline alerts</li></ul></div>
     <form class="modal-form" id="mForm" novalidate>
       <h3 id="mTitle"></h3><p class="muted" id="mSub"></p>
-      <p class="modal-call">Prefer to talk now? Call our expert: <a href="<?= e(tel($brand['phone'])) ?>"><b>📞 <?= e($brand['phone']) ?></b></a></p>
+      <p class="modal-call">Prefer to talk now? Call our expert: <a href="<?= e(tel($brand['phone'])) ?>"><b>📞 <?= e($brand['phone']) ?></b></a> or email <a href="mailto:<?= e($brand['email']) ?>"><b><?= e($brand['email']) ?></b></a></p>
       <div class="f-row"><label>Full Name<input name="name" required minlength="2" placeholder="Enter your name"></label></div>
       <div class="f-row two"><label>Mobile<input name="mobile" type="tel" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" placeholder="10-digit mobile"></label>
         <label>Email<input name="email" type="email" placeholder="you@example.com"></label></div>

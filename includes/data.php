@@ -10,7 +10,7 @@ return [
     'name' => 'Uni Edutech',
     'tagline' => 'Find the right college. We\'ll handle the rest.',
     'phone' => '+91 75288 64087',
-    'email' => 'info@example.com',
+    'email' => 'info@uniedutech.com',
     'address' => 'Your office address, City, State'
   ],
   'admissionSession' => '2027-28',
