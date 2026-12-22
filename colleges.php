@@ -1,12 +1,12 @@
 <?php
-/* College list with filters (stream, course, city, fees, exam) and sorting. */
+/* University list with filters (stream, course, city, fees, exam) and sorting. */
 require_once __DIR__ . '/includes/init.php';
 $EP = site();
-page_start(['active' => 'colleges', 'title' => 'Colleges in India – Fees, Placements | ' . $EP['brand']['name'],
+page_start(['active' => 'colleges', 'title' => 'Universities in India – Fees, Placements | ' . $EP['brand']['name'],
     'description' => 'Filter partner universities by stream, course, city, fees and entrance exam. Compare fees and placements.']);
 ?>
 <?php
-/* College listing: filters and sorting are done here in PHP from the URL (?stream=..&course=..);
+/* University listing: filters and sorting are done here in PHP from the URL (?stream=..&course=..);
    js/site.js only re-submits the filter form when a box is ticked. */
 $cols = $EP['colleges'];
 $FEES = [
@@ -28,30 +28,32 @@ $groups = [
     ['key' => 'course', 'title' => 'Course', 'search' => true, 'opts' => array_values(array_filter(array_map(fn($c) => [$c['name'], $c['name'], count(colleges_offering($c['name']))], $EP['courses']), fn($o) => $o[2]))],
     ['key' => 'city', 'title' => 'City', 'opts' => array_map(fn($g) => [$g, $g, $count(fn($c) => $c['cityGroup'] === $g)], array_values(array_unique(array_column($cols, 'cityGroup'))))],
     ['key' => 'type', 'title' => 'Ownership', 'opts' => array_values(array_filter(array_map(fn($t) => [$t, $t, $count(fn($c) => $c['type'] === $t)], ['Government', 'Private', 'Deemed']), fn($o) => $o[2]))],
-    ['key' => 'fees', 'title' => 'Total Fees (1st year)', 'opts' => array_map(fn($k) => [$k, $FEES[$k][0], $count(fn($c) => (bool) array_filter($c['courses'], fn($x) => $FEES[$k][1]($x['fee'])))], array_keys($FEES))],
+    ['key' => 'fees', 'title' => 'Total Fees (1st year)', 'opts' => array_map(fn($k) => [$k, $FEES[$k][0], $count(fn($c) => (bool) array_filter($c['courses'], fn($x) => $x['fee'] !== null && $FEES[$k][1]($x['fee'])))], array_keys($FEES))],
     ['key' => 'exam', 'title' => 'Exam Accepted', 'opts' => array_values(array_filter(array_map(fn($x) => [$x['name'], $x['name'], $count(fn($c) => in_array($x['name'], $c['exams'], true))], $EP['exams']), fn($o) => $o[2]))],
 ];
 sort($groups[2]['opts']);
 
 $matches = function (array $c) use ($S, $FEES, $partnerOnly): bool {
     if ($S['q'] !== '') {
-        $hay = array_merge([$c['name'], $c['city'], $c['state']], array_column($c['courses'], 'course'), $c['exams']);
+        $hay = array_merge([$c['name'], $c['city'], $c['state']], array_column($c['courses'], 'course'), array_column($c['courses'], 'programme'), $c['exams']);
         if (!array_filter($hay, fn($s) => stripos($s, $S['q']) !== false)) return false;
     }
     if ($S['stream'] && !array_intersect($S['stream'], $c['streams'])) return false;
     if ($S['course'] && !array_intersect($S['course'], array_column($c['courses'], 'course'))) return false;
     if ($S['city'] && !in_array($c['cityGroup'], $S['city'], true)) return false;
     if ($S['type'] && !in_array($c['type'], $S['type'], true)) return false;
-    if ($S['fees'] && !array_filter($c['courses'], fn($x) => (bool) array_filter($S['fees'], fn($id) => isset($FEES[$id]) && $FEES[$id][1]($x['fee'])))) return false;
+    if ($S['fees'] && !array_filter($c['courses'], fn($x) => (bool) array_filter($S['fees'], fn($id) => isset($FEES[$id]) && $x['fee'] !== null && $FEES[$id][1]($x['fee'])))) return false;
     if ($S['exam'] && !array_intersect($S['exam'], $c['exams'])) return false;
     if ($partnerOnly && empty($c['partner'])) return false;
     return true;
 };
 // The fee shown on a card follows the selected course/stream when there is one
 $focus = function (array $c) use ($S): array {
+    $pool = priced($c['courses']);
+    foreach ($pool as $x) if (in_array($x['course'], $S['course'], true)) return $x;
     foreach ($c['courses'] as $x) if (in_array($x['course'], $S['course'], true)) return $x;
-    foreach ($c['courses'] as $x) if (in_array($x['stream'], $S['stream'], true)) return $x;
-    $cheapest = $c['courses'][0]; foreach ($c['courses'] as $x) if ($x['fee'] < $cheapest['fee']) $cheapest = $x;
+    foreach ($pool as $x) if (in_array($x['stream'], $S['stream'], true)) return $x;
+    $cheapest = $pool[0]; foreach ($pool as $x) if ($x['fee'] !== null && ($cheapest['fee'] === null || $x['fee'] < $cheapest['fee'])) $cheapest = $x;
     return $cheapest;
 };
 $list = array_values(array_filter($cols, $matches));
@@ -76,11 +78,11 @@ foreach ($S['fees'] as $v) if (isset($FEES[$v])) $chips[] = [$FEES[$v][0], $with
 
 $what = count($S['course']) === 1 ? $S['course'][0] : (count($S['stream']) === 1 ? stream_info($S['stream'][0])['name'] : (count($S['exam']) === 1 ? $S['exam'][0] . ' Accepting' : 'Top'));
 $where = count($S['city']) === 1 ? ($S['city'][0] === 'Online' ? ' — Online' : ' in ' . $S['city'][0]) : ' in India';
-$heading = $S['q'] !== '' ? 'Results for “' . $S['q'] . '”' : "$what Colleges$where";
+$heading = $S['q'] !== '' ? 'Results for “' . $S['q'] . '”' : "$what Universities$where";
 ?>
 <section class="page-banner">
   <div class="container">
-    <div class="crumbs"><a href="/">Home</a> › Colleges</div>
+    <div class="crumbs"><a href="/">Home</a> › Universities</div>
     <h1><?= e($heading) ?></h1>
     <p>Filter by stream, course, city, fees and exam.</p>
   </div>
@@ -107,7 +109,7 @@ $heading = $S['q'] !== '' ? 'Results for “' . $S['q'] . '”' : "$what College
 
   <section>
     <div class="list-bar">
-      <div><button class="btn btn-outline btn-sm mobile-filter-btn" id="openFilters" type="button">⚙ Filters</button> <b><?= count($list) ?> college<?= count($list) === 1 ? '' : 's' ?> found</b></div>
+      <div><button class="btn btn-outline btn-sm mobile-filter-btn" id="openFilters" type="button">⚙ Filters</button> <b><?= count($list) ?> universit<?= count($list) === 1 ? 'y' : 'ies' ?> found</b></div>
       <label class="small muted">Sort by
         <select id="sort" form="filterForm" name="sort" data-autosubmit>
           <?php foreach (['rank' => 'Ranking', 'placement' => 'Highest avg. package', 'feeLow' => 'Fees: low to high', 'feeHigh' => 'Fees: high to low'] as $v => $l): ?>
@@ -124,14 +126,14 @@ $heading = $S['q'] !== '' ? 'Results for “' . $S['q'] . '”' : "$what College
         <div class="cc-body">
           <div class="cc-title"><?= logo($c) ?><div><h3><a href="/college.php?id=<?= e($c['id']) ?>"><?= e($c['name']) ?></a></h3>
             <div class="meta"><span>📍 <?= place($c) ?></span><span><?= e($c['type']) ?></span><span>Estd. <?= e($c['estd']) ?></span><?= stars($c['rating']) ?></div><?= partner_tag($c) ?></div></div>
-          <div class="cc-stats"><div><span><?= e($fc['course']) ?> fees (1st yr)</span><b><?= fee($fc['fee']) ?></b></div><div><span><?= e($c['placement']['avgShort'] ?? 'Avg. package') ?></span><b><?= lpa($c['placement']['avg']) ?></b></div><div><span>Highest package</span><b><?= lpa($c['placement']['high']) ?></b></div><div><span>Approvals</span><b><?= e(implode(', ', array_slice($c['approvals'], 0, 2))) ?></b></div></div>
-          <div class="cc-courses"><?php foreach (array_slice($c['courses'], 0, 6) as $x): ?><span class="badge<?= in_array($x['course'], $S['course'], true) ? ' blue' : '' ?>"><?= e($x['course']) ?></span><?php endforeach; ?><?= $c['exams'] ? '<span class="badge orange">Exams: ' . e(implode(', ', array_slice($c['exams'], 0, 3))) . '</span>' : '' ?></div>
+          <div class="cc-stats"><div><span><?= e($fc['course']) ?> fees (1st yr)</span><b><?= $fc['fee'] === null ? 'Ask counsellor' : fee($fc['fee']) ?></b></div><div><span><?= e($c['placement']['avgShort'] ?? 'Avg. package') ?></span><b><?= lpa($c['placement']['avg']) ?></b></div><div><span>Highest package</span><b><?= lpa($c['placement']['high']) ?></b></div><div><span>Approvals</span><b><?= e(implode(', ', array_slice($c['approvals'], 0, 2))) ?></b></div></div>
+          <div class="cc-courses"><?php foreach (array_slice(array_values(array_unique(array_column($c['courses'], 'course'))), 0, 6) as $cn): ?><span class="badge<?= in_array($cn, $S['course'], true) ? ' blue' : '' ?>"><?= e($cn) ?></span><?php endforeach; ?><?= $c['exams'] ? '<span class="badge orange">Exams: ' . e(implode(', ', array_slice($c['exams'], 0, 3))) . '</span>' : '' ?></div>
           <div class="cc-foot"><button class="btn btn-ghost btn-sm" data-compare="<?= e($c['id']) ?>">+ Add to Compare</button>
             <div class="btns"><button class="btn btn-outline btn-sm" data-enquire="brochure" data-college="<?= e($c['id']) ?>">↓ Brochure</button><button class="btn btn-accent btn-sm" data-enquire="apply" data-college="<?= e($c['id']) ?>" data-course="<?= e($fc['course']) ?>">Apply Now</button></div></div>
         </div></article>
       <?php endforeach; ?>
       <?php if (!$list): ?>
-      <div class="card empty"><div class="ico">🔎</div><h3>No colleges match these filters</h3><p class="muted">Try removing a filter, or ask a counsellor to find options for you.</p><button class="btn btn-accent" data-enquire="counselling">Get Free Counselling</button></div>
+      <div class="card empty"><div class="ico">🔎</div><h3>No universities match these filters</h3><p class="muted">Try removing a filter, or ask a counsellor to find options for you.</p><button class="btn btn-accent" data-enquire="counselling">Get Free Counselling</button></div>
       <?php endif; ?>
     </div>
   </section>

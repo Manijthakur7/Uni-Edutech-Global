@@ -41,7 +41,7 @@ function load_from_db(PDO $db): array {
     $courseExams = $group('SELECT course_name, exam_name FROM course_exams ORDER BY sort_order', 'course_name');
     $appr = $group('SELECT university_id, approval FROM university_approvals ORDER BY sort_order', 'university_id');
     $uex = $group('SELECT university_id, exam_name FROM university_exams ORDER BY sort_order', 'university_id');
-    $uc = $group('SELECT university_id, course_name, first_year_fee FROM university_courses ORDER BY sort_order', 'university_id');
+    $uc = $group('SELECT university_id, course_name, programme_name, years, first_year_fee FROM university_courses ORDER BY sort_order', 'university_id');
     $uf = $group('SELECT university_id, label, value FROM university_facts ORDER BY sort_order, id', 'university_id');
     $partners = [];
     foreach ($rows('SELECT * FROM universities ORDER BY sort_order, name') as $u) {
@@ -55,7 +55,7 @@ function load_from_db(PDO $db): array {
             'photoCredit' => $u['photo_credit_text'] ? [$u['photo_credit_text'], $u['photo_credit_url'] ?? ''] : null,
             'placement' => $pl, 'placementNote' => $u['placement_note'], 'placementSource' => $u['placement_source'], 'admissionNote' => $u['admission_note'],
             'facts' => array_map(fn($f) => [$f['label'], $f['value']], $uf[$id] ?? []),
-            'courses' => array_map(fn($c) => [$c['course_name'], (int) $c['first_year_fee']], $uc[$id] ?? []),
+            'courses' => array_map(fn($c) => [$c['course_name'], $c['first_year_fee'] === null ? null : (int) $c['first_year_fee'], $c['programme_name'] ?: $c['course_name'], $c['years'] === null ? null : $num($c['years'])], $uc[$id] ?? []),
         ];
     }
     return [
@@ -82,9 +82,12 @@ function site(): array {
     $EP['colleges'] = [];
     foreach ($EP['partners'] as $p) {
         $courses = [];
-        foreach ($p['courses'] as [$course, $fee]) {
+        // Each entry: [catalogue course, first-year fee or null, exact programme name (optional), years (optional; null = not stated)]
+        foreach ($p['courses'] as $t) {
+            [$course, $fee] = $t;
             $m = $courseMeta[$course] ?? [];
-            $courses[] = ['course' => $course, 'fee' => $fee, 'seats' => null, 'stream' => $m['stream'] ?? '', 'level' => $m['level'] ?? '', 'years' => $m['years'] ?? null, 'exams' => $p['exams']];
+            $courses[] = ['course' => $course, 'programme' => $t[2] ?? $course, 'fee' => $fee === null ? null : (int) $fee, 'seats' => null, 'stream' => $m['stream'] ?? '', 'level' => $m['level'] ?? '',
+                'years' => array_key_exists(3, $t) ? $t[3] : ($m['years'] ?? null), 'exams' => $p['exams']];
         }
         $streams = array_values(array_unique(array_column($courses, 'stream')));
         $where = !empty($p['online']) ? ', offering online degree programmes to students across India' : " in {$p['city']}, {$p['state']}";
@@ -97,7 +100,8 @@ function site(): array {
         $i = count($EP['colleges']) - 1;
         $EP['colleges'][$i]['courses'] = $courses;
         $EP['colleges'][$i]['streams'] = $streams;
-        $EP['colleges'][$i]['minFee'] = min(array_column($courses, 'fee'));
+        $known = array_filter(array_column($courses, 'fee'), fn($f) => $f !== null);
+        $EP['colleges'][$i]['minFee'] = $known ? min($known) : null;
         $EP['colleges'][$i]['rank'] = $i + 1;
         $EP['colleges'][$i]['about'] = "{$p['name']} is a private university established in {$p['estd']}{$where}. It is recognised by " . implode(', ', $p['approvals'])
             . ". {$EP['brand']['name']} is taking applications for the {$EP['admissionSession']} admission session across " . count($courses) . ' programmes in ' . count($streams) . " streams. {$p['ranking']}.";
@@ -111,6 +115,14 @@ function course_info(string $name): ?array { foreach (site()['courses'] as $c) i
 function exam_by_name(string $name): ?array { foreach (site()['exams'] as $e) if ($e['name'] === $name) return $e; return null; }
 /* Streams / courses that at least one partner university offers */
 function offered_streams(): array { return array_values(array_filter(site()['streams'], fn($s) => (bool) array_filter(site()['colleges'], fn($c) => in_array($s['id'], $c['streams'], true)))); }
+/* Courses whose fee is known (falls back to all courses when none are). */
+function priced(array $courses): array { $p = array_values(array_filter($courses, fn($x) => $x['fee'] !== null)); return $p ?: $courses; }
+/* Lowest known first-year fee a university charges for a catalogue course, or null. */
+function course_fee(array $college, string $course): ?int {
+    $f = array_filter(array_map(fn($x) => $x['course'] === $course ? $x['fee'] : null, $college['courses']), fn($v) => $v !== null);
+    return $f ? min($f) : null;
+}
+function years_label($y): string { return $y === null ? 'Ask counsellor' : ($y + 0) . ' year' . ($y == 1 ? '' : 's'); }
 function colleges_offering(string $course): array { return array_values(array_filter(site()['colleges'], fn($c) => (bool) array_filter($c['courses'], fn($x) => $x['course'] === $course))); }
 
 /* ---------- Formatting helpers (HTML-safe) ---------- */
@@ -150,7 +162,7 @@ function q(array $params): string { return http_build_query($params, '', '&amp;'
    page_start() prints includes/header.php, page_end() prints includes/footer.php. */
 function page_start(array $vars = []): void {
     $EP = site();
-    $title = $vars['title'] ?? ($EP['brand']['name'] . ' – Find Colleges, Courses, Exams & Admissions');
+    $title = $vars['title'] ?? ($EP['brand']['name'] . ' – Find Universities, Courses, Exams & Admissions');
     $description = $vars['description'] ?? 'Explore partner universities, compare fees and placements, check entrance exams and get free admission counselling.';
     $active = $vars['active'] ?? '';
     $noindex = !empty($vars['noindex']);
@@ -167,7 +179,7 @@ function not_found(string $message = 'Page not found'): never {
     $EP = site();
     page_start(['title' => $message . ' | ' . $EP['brand']['name']]);
     echo '<main class="container section"><div class="card empty"><div class="ico">🏫</div><h3>' . e($message) . '</h3>'
-        . '<p class="muted">The page you\'re looking for isn\'t here.</p><a class="btn btn-primary" href="/colleges.php">Browse all colleges</a></div></main>';
+        . '<p class="muted">The page you\'re looking for isn\'t here.</p><a class="btn btn-primary" href="/colleges.php">Browse all universities</a></div></main>';
     page_end();
     exit;
 }

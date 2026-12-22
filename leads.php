@@ -41,7 +41,7 @@ $crmLabels = ['created' => ['green', 'Sent'], 'merged' => ['green', 'Added to ex
   <?php endif; ?>
   <div class="list-bar"><b><?= count($enquiries) ?> enquir<?= count($enquiries) === 1 ? 'y' : 'ies' ?></b>
     <div class="cc-foot"><a class="btn btn-accent btn-sm" href="/leads.php?format=csv">⤓ Download CSV for CRM import</a></div></div>
-  <div class="table-wrap card"><table class="leads-table"><thead><tr><th>Date</th><th>Name</th><th>Mobile</th><th>Email</th><th>City</th><th>Course</th><th>College</th><th>Form</th><th>CRM</th></tr></thead><tbody>
+  <div class="table-wrap card"><table class="leads-table"><thead><tr><th>Date</th><th>Name</th><th>Mobile</th><th>Email</th><th>City</th><th>Course</th><th>University</th><th>Form</th><th>CRM</th></tr></thead><tbody>
     <?php foreach ($enquiries as $l): $col = college($l['college'] ?? ''); $crm = $crmLabels[$l['crm']['status'] ?? ''] ?? null; ?>
     <tr><td><?= e(date('d M Y, H:i', strtotime($l['at']))) ?></td><td><b><?= e($l['name']) ?></b></td><td><?= e($l['mobile']) ?></td><td><?= e($l['email'] ?: '—') ?></td><td><?= e($l['city'] ?: '—') ?></td><td><?= e($l['course']) ?></td>
       <td><?= e($col ? $col['name'] : (($l['college'] ?? '') ?: '—')) ?></td><td><span class="badge blue"><?= e($l['type']) ?></span></td>

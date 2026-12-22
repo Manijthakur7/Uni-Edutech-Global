@@ -2,12 +2,12 @@
 /* Compare up to 3 universities: compare.php?ids=lpu,bennett */
 require_once __DIR__ . '/includes/init.php';
 $EP = site();
-page_start(['active' => 'compare', 'title' => 'Compare Colleges – Fees, Placements | ' . $EP['brand']['name'],
+page_start(['active' => 'compare', 'title' => 'Compare Universities – Fees, Placements | ' . $EP['brand']['name'],
     'description' => 'Compare up to 3 universities side by side on fees, placements, courses and approvals.']);
 ?>
 <?php
 /* Compare up to 3 universities side by side (?ids=lpu,shoolini). Built here in PHP; picking or
-   removing a college just reloads the page with a new ?ids= list (js/site.js). */
+   removing a university just reloads the page with a new ?ids= list (js/site.js). */
 $ids = array_values(array_unique(array_filter(explode(',', (string) ($_GET['ids'] ?? '')), fn($id) => college($id) !== null)));
 $ids = array_slice($ids, 0, 3);
 $slots = [college($ids[0] ?? null), college($ids[1] ?? null), college($ids[2] ?? null)];
@@ -34,20 +34,20 @@ $rows = [
 ?>
 <section class="page-banner">
   <div class="container">
-    <div class="crumbs"><a href="/">Home</a> › Compare Colleges</div>
-    <h1>Compare Colleges</h1>
-    <p>Pick up to 3 colleges to compare fees, placements and courses side by side.</p>
+    <div class="crumbs"><a href="/">Home</a> › Compare Universities</div>
+    <h1>Compare Universities</h1>
+    <p>Pick up to 3 universities to compare fees, placements and courses side by side.</p>
   </div>
 </section>
 
 <main class="container section">
   <div class="table-wrap card"><table class="cmp-table">
-    <thead><tr><th>Colleges</th>
+    <thead><tr><th>Universities</th>
       <?php foreach ($slots as $i => $c): ?><td>
         <?php if ($c): ?>
         <div class="cmp-head"><?= logo($c) ?><a class="cname" href="/college.php?id=<?= e($c['id']) ?>"><?= e($c['name']) ?></a><a class="btn btn-ghost btn-sm" href="<?= $link(array_values(array_diff($ids, [$c['id']]))) ?>">Remove</a></div>
         <?php else: ?>
-        <select class="cmp-pick" data-compare-add data-ids="<?= e(implode(',', $ids)) ?>" aria-label="Add a college to compare"><option value="">+ Add a college</option>
+        <select class="cmp-pick" data-compare-add data-ids="<?= e(implode(',', $ids)) ?>" aria-label="Add a university to compare"><option value="">+ Add a university</option>
           <?php foreach ($EP['colleges'] as $o): if (in_array($o['id'], $ids, true)) continue; ?><option value="<?= e($o['id']) ?>"><?= e($o['name']) ?></option><?php endforeach; ?>
         </select>
         <?php endif; ?></td><?php endforeach; ?>

@@ -25,7 +25,7 @@ $on = fn(string $page) => $active === $page ? ' class="active"' : '';
     <a href="/" class="brand" aria-label="<?= e($brand['name']) ?> – home"><img class="brand-crest" src="/images/logo-crest.png" alt="" width="54" height="48"><span class="brand-text"><b>UNI EDUTECH</b></span></a>
     <form class="hdr-search search-box" action="/colleges.php" role="search">
       <span class="s-ico" aria-hidden="true">🔍</span>
-      <input name="q" type="search" autocomplete="off" placeholder="Search colleges, courses, exams…" aria-label="Search" value="<?= e($_GET['q'] ?? '') ?>">
+      <input name="q" type="search" autocomplete="off" placeholder="Search universities, courses, exams…" aria-label="Search" value="<?= e($_GET['q'] ?? '') ?>">
       <div class="suggest" hidden></div>
     </form>
     <div class="hdr-actions">
@@ -36,13 +36,13 @@ $on = fn(string $page) => $active === $page ? ' class="active"' : '';
   </div>
   <nav class="mainnav" id="mainnav" aria-label="Main">
     <div class="container nav-inner">
-      <div class="nav-item has-mega"><a href="/colleges.php"<?= $on('colleges') ?>>All Colleges <i>▾</i></a>
+      <div class="nav-item has-mega"><a href="/colleges.php"<?= $on('colleges') ?>>All Universities <i>▾</i></a>
         <div class="mega">
           <div class="mega-col"><h5>By Stream</h5>
-            <?php foreach (offered_streams() as $s): ?><a href="/colleges.php?stream=<?= e($s['id']) ?>"><?= $s['icon'] ?> <?= e($s['name']) ?> Colleges</a><?php endforeach; ?>
+            <?php foreach (offered_streams() as $s): ?><a href="/colleges.php?stream=<?= e($s['id']) ?>"><?= $s['icon'] ?> <?= e($s['name']) ?> Universities</a><?php endforeach; ?>
           </div>
           <div class="mega-col"><h5>By City</h5>
-            <?php foreach ($EP['cities'] as $ct): ?><a href="/colleges.php?<?= q(['city' => $ct['name']]) ?>">Colleges in <?= e($ct['name']) ?></a><?php endforeach; ?>
+            <?php foreach ($EP['cities'] as $ct): ?><a href="/colleges.php?<?= q(['city' => $ct['name']]) ?>">Universities in <?= e($ct['name']) ?></a><?php endforeach; ?>
           </div>
           <div class="mega-col mega-promo"><h5>Not sure where to apply?</h5><p>Talk to an expert counsellor — free, one-on-one guidance.</p><button class="btn btn-accent btn-sm" data-enquire="counselling">Get Free Counselling</button></div>
         </div>
@@ -61,7 +61,7 @@ $on = fn(string $page) => $active === $page ? ' class="active"' : '';
           <?php endforeach; ?>
         </div>
       </div>
-      <div class="nav-item"><a href="/compare.php"<?= $on('compare') ?>>Compare Colleges</a></div>
+      <div class="nav-item"><a href="/compare.php"<?= $on('compare') ?>>Compare Universities</a></div>
       <div class="nav-item"><a href="/#news">News</a></div>
       <div class="nav-item"><a href="/colleges.php?sort=rank">Rankings</a></div>
       <div class="nav-item"><a href="/colleges.php?partner=1" class="nav-hl">Admission <?= e($EP['admissionSession']) ?> <span class="pill-new">New</span></a></div>

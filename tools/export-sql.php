@@ -125,11 +125,13 @@ CREATE TABLE `university_exams` (
 
 -- Courses offered by each university with the first-year tuition fee (INR)
 CREATE TABLE `university_courses` (
+  `id` $AI,
   `university_id` VARCHAR(40) NOT NULL,
   `course_name` VARCHAR(60) NOT NULL,
-  `first_year_fee` INT UNSIGNED NOT NULL,
+  `programme_name` VARCHAR(200) NULL,
+  `years` DECIMAL(3,1) NULL,
+  `first_year_fee` INT UNSIGNED NULL,
   `sort_order` INT NOT NULL DEFAULT 0,
-  PRIMARY KEY (`university_id`, `course_name`),
   FOREIGN KEY (`university_id`) REFERENCES `universities` (`id`) ON DELETE CASCADE,
   FOREIGN KEY (`course_name`) REFERENCES `courses` (`name`)
 )$END
@@ -219,14 +221,14 @@ foreach ($d['partners'] as $i => $p) {
         $p['placementNote'] ?? null, $p['placementSource'] ?? null, $p['admissionNote'] ?? null, $i + 1];
     foreach ($p['approvals'] as $k => $a) $ap[] = [$p['id'], $a, $k + 1];
     foreach ($p['exams'] as $k => $x) $ux[] = [$p['id'], $x, $k + 1];
-    foreach ($p['courses'] as $k => [$course, $fee]) $uc[] = [$p['id'], $course, $fee, $k + 1];
+    foreach ($p['courses'] as $k => $t) $uc[] = [$p['id'], $t[0], $t[2] ?? null, array_key_exists(3, $t) ? $t[3] : null, $t[1], $k + 1];
     foreach ($p['facts'] ?? [] as $k => [$label, $value]) $uf[] = [$p['id'], $label, $value, $k + 1];
 }
 $out .= $ins('universities', ['id', 'name', 'city', 'city_group', 'state', 'type', 'established', 'is_online', 'ranking', 'website', 'fee_source', 'fee_note', 'image', 'photo_credit_text', 'photo_credit_url',
     'placement_avg', 'placement_high', 'placement_pct', 'placement_avg_label', 'placement_avg_short', 'placement_high_label', 'placement_note', 'placement_source', 'admission_note', 'sort_order'], $u);
 $out .= $ins('university_approvals', ['university_id', 'approval', 'sort_order'], $ap);
 $out .= $ins('university_exams', ['university_id', 'exam_name', 'sort_order'], $ux);
-$out .= $ins('university_courses', ['university_id', 'course_name', 'first_year_fee', 'sort_order'], $uc);
+$out .= $ins('university_courses', ['university_id', 'course_name', 'programme_name', 'years', 'first_year_fee', 'sort_order'], $uc);
 $out .= $ins('university_facts', ['university_id', 'label', 'value', 'sort_order'], $uf);
 $out .= $ins('news', ['title', 'tag', 'date_label', 'university_id', 'sort_order'], array_map(fn($n, $i) => [$n['title'], $n['tag'], $n['date'], $n['college'], $i + 1], $d['news'], array_keys($d['news'])));
 $out .= $sqlite ? "PRAGMA foreign_keys = ON;\n" : "SET FOREIGN_KEY_CHECKS = 1;\n";

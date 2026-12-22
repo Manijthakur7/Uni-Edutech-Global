@@ -3,12 +3,12 @@
 require_once __DIR__ . '/includes/init.php';
 $EP = site();
 $c = college($_GET['id'] ?? '');
-if (!$c) not_found('College not found');
+if (!$c) not_found('University not found');
 page_start(['title' => "{$c['name']}, {$c['city']} – Courses, Fees, Admission {$c['session']}, Placements | {$EP['brand']['name']}",
     'description' => mb_substr($c['about'], 0, 160)]);
 ?>
 <?php
-/* One university: highlights, courses & fees, admission, placements, reviews, similar colleges. Uses $c. */
+/* One university: highlights, courses & fees, admission, placements, reviews, similar universities. Uses $c. */
 $pl = $c['placement'];
 $similar = array_slice(array_values(array_filter($EP['colleges'], fn($x) => $x['id'] !== $c['id'] && array_intersect($x['streams'], $c['streams']))), 0, 4);
 $reviews = array_values(array_filter($EP['reviews'], fn($r) => $r['college'] === $c['id']));
@@ -18,15 +18,15 @@ $highLabel = $pl['highLabel'] ?? 'Highest package';
 <main id="college">
   <section class="c-hero" style="background-image:url('/<?= e($c['img']) ?>')">
     <div class="container">
-      <div class="crumbs"><a href="/">Home</a> › <a href="/colleges.php">Colleges</a> › <a href="/colleges.php?<?= q(['city' => $c['cityGroup']]) ?>"><?= e($c['cityGroup']) ?></a> › <?= e($c['name']) ?></div>
+      <div class="crumbs"><a href="/">Home</a> › <a href="/colleges.php">Universities</a> › <a href="/colleges.php?<?= q(['city' => $c['cityGroup']]) ?>"><?= e($c['cityGroup']) ?></a> › <?= e($c['name']) ?></div>
       <div class="c-head"><?= logo($c, 'lg') ?><div><h1><?= e($c['name']) ?></h1>
         <div class="c-meta"><span>📍 <?= place($c) ?></span><span>🏛 <?= e($c['type']) ?></span><span>📅 Estd. <?= e($c['estd']) ?></span><span>✔ <?= e(implode(', ', $c['approvals'])) ?></span><?= stars($c['rating']) ?></div></div></div>
       <?php if ($c['photoCredit']): ?><a class="photo-credit" href="<?= e($c['photoCredit'][1]) ?>" target="_blank" rel="noopener">📷 <?= e($c['photoCredit'][0]) ?></a><?php endif; ?>
       <div class="c-cta"><button class="btn btn-accent" data-enquire="apply" data-college="<?= e($c['id']) ?>">Apply Now</button><button class="btn btn-light" data-enquire="brochure" data-college="<?= e($c['id']) ?>">↓ Download Brochure</button><button class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" data-compare="<?= e($c['id']) ?>">+ Add to Compare</button></div>
     </div>
   </section>
-  <nav class="c-tabs" aria-label="College sections"><div class="container">
-    <?php foreach ([['info', 'Info'], ['courses', 'Courses & Fees'], ['admission', 'Admission ' . $c['session']], ['placements', 'Placements'], ['reviews', 'Reviews'], ['similar', 'Similar Colleges']] as $i => [$id, $l]): ?><a href="#<?= $id ?>"<?= $i ? '' : ' class="active"' ?>><?= e($l) ?></a><?php endforeach; ?>
+  <nav class="c-tabs" aria-label="University sections"><div class="container">
+    <?php foreach ([['info', 'Info'], ['courses', 'Courses & Fees'], ['admission', 'Admission ' . $c['session']], ['placements', 'Placements'], ['reviews', 'Reviews'], ['similar', 'Similar Universities']] as $i => [$id, $l]): ?><a href="#<?= $id ?>"<?= $i ? '' : ' class="active"' ?>><?= e($l) ?></a><?php endforeach; ?>
   </div></nav>
   <div class="container c-layout">
     <div>
@@ -45,8 +45,8 @@ $highLabel = $pl['highLabel'] ?? 'Highest package';
         <h4 style="margin-top:14px"><?= $st['icon'] ?> <?= e($st['name']) ?></h4>
         <div class="table-wrap"><table class="dtable"><thead><tr><th>Course</th><th>Duration</th><th>1st Year Fees</th><th>Seats</th><th>Eligibility / Exams</th><th></th></tr></thead><tbody>
           <?php foreach ($c['courses'] as $x): if ($x['stream'] !== $sid) continue; ?>
-          <tr><td><b><?= e($x['course']) ?></b><div class="muted small"><?= e($x['level']) ?></div></td><td><?= e($x['years']) ?> year<?= $x['years'] == 1 ? '' : 's' ?></td><td><b style="color:var(--green)"><?= fee($x['fee']) ?></b></td><td><span class="muted">Ask counsellor</span></td>
-            <td><?= e(implode(', ', $x['exams']) ?: 'As per university norms') ?></td><td><button class="btn btn-accent btn-sm" data-enquire="apply" data-college="<?= e($c['id']) ?>" data-course="<?= e($x['course']) ?>">Apply</button></td></tr>
+          <tr><td><b><?= e($x['programme']) ?></b><div class="muted small"><?= e($x['level']) ?><?= $x['programme'] !== $x['course'] ? ' · ' . e($x['course']) : '' ?></div></td><td><?= e(years_label($x['years'])) ?></td><td><?= $x['fee'] === null ? '<span class="muted">Ask counsellor</span>' : '<b style="color:var(--green)">' . fee($x['fee']) . '</b>' ?></td><td><span class="muted">Ask counsellor</span></td>
+            <td><?= e(implode(', ', $x['exams']) ?: 'As per university norms') ?></td><td><button class="btn btn-accent btn-sm" data-enquire="apply" data-college="<?= e($c['id']) ?>" data-course="<?= e($x['programme']) ?>">Apply</button></td></tr>
           <?php endforeach; ?>
         </tbody></table></div>
         <?php endforeach; ?>
@@ -72,7 +72,7 @@ $highLabel = $pl['highLabel'] ?? 'Highest package';
         <?php if (!$reviews): ?><p class="muted">No written reviews yet. Studied here?</p><?php endif; ?>
         <button class="btn btn-outline btn-sm" data-enquire="review" data-college="<?= e($c['id']) ?>">✍️ Write a review</button></section>
 
-      <section class="c-sec" id="similar" style="padding-left:0;padding-right:0"><h2>Similar Colleges</h2>
+      <section class="c-sec" id="similar" style="padding-left:0;padding-right:0"><h2>Similar Universities</h2>
         <div class="grid g-2">
           <?php foreach ($similar as $s): ?>
           <div class="card prog-card"><div class="cc-title"><?= logo($s) ?><div><h3 style="font-size:1rem;margin:0"><a href="/college.php?id=<?= e($s['id']) ?>"><?= e($s['name']) ?></a></h3><div class="muted small"><?= e($s['city']) ?> · <?= stars($s['rating']) ?></div></div></div>
@@ -88,7 +88,7 @@ $highLabel = $pl['highLabel'] ?? 'Highest package';
       <form class="side-form" id="sideForm" data-college="<?= e($c['id']) ?>" novalidate>
         <label>Full Name<input name="name" required minlength="2" placeholder="Your name"></label>
         <label>Mobile<input name="mobile" type="tel" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" placeholder="10-digit mobile"></label>
-        <label>Course<select name="course" required><option value="">Select course</option><?php foreach ($c['courses'] as $x): ?><option><?= e($x['course']) ?></option><?php endforeach; ?></select></label>
+        <label>Course<select name="course" required><option value="">Select course</option><?php foreach (array_unique(array_column($c['courses'], 'programme')) as $pn): ?><option><?= e($pn) ?></option><?php endforeach; ?></select></label>
         <button class="btn btn-accent btn-block" type="submit">Get Free Counselling</button>
         <p class="form-msg" id="sideMsg" role="status"></p>
       </form>

@@ -35,7 +35,7 @@
     q = q.trim().toLowerCase(); if (!q) return [];
     const hit = (s) => String(s).toLowerCase().includes(q);
     return [
-      ...UE.colleges.filter(c => hit(c.name) || hit(c.city)).slice(0, 5).map(c => ({ label: c.name, sub: c.city + ' · College', href: '/college.php?id=' + encodeURIComponent(c.id) })),
+      ...UE.colleges.filter(c => hit(c.name) || hit(c.city)).slice(0, 5).map(c => ({ label: c.name, sub: c.city + ' · University', href: '/college.php?id=' + encodeURIComponent(c.id) })),
       ...UE.courses.filter(c => hit(c.name) || hit(c.full)).slice(0, 3).map(c => ({ label: c.name, sub: c.full + ' · Course', href: '/colleges.php?course=' + encodeURIComponent(c.name) })),
       ...UE.exams.filter(x => hit(x.name) || hit(x.full)).slice(0, 3).map(x => ({ label: x.name, sub: x.full + ' · Exam', href: '/exams.php#' + x.id }))
     ].slice(0, 8);
@@ -106,7 +106,7 @@
     const t = e.target.closest('[data-enquire]'); if (!t) return;
     e.preventDefault(); openModal(t.dataset.enquire, t.dataset.college, t.dataset.course);
   });
-  // The side form on a college page opens the popup pre-filled
+  // The side form on a university page opens the popup pre-filled
   const side = $('#sideForm');
   if (side) side.addEventListener('submit', (e) => {
     e.preventDefault(); let ok = true;
@@ -116,7 +116,7 @@
     form.name.value = side.name.value; form.mobile.value = side.mobile.value; form.email.focus();
   });
 
-  /* ---------- Compare tray (up to 3 colleges, kept in this browser) ---------- */
+  /* ---------- Compare tray (up to 3 universities, kept in this browser) ---------- */
   const cmp = { get: () => store.get('ep_compare', []).filter(college), set: (v) => { store.set('ep_compare', v); drawTray(); syncCompare(); } };
   function drawTray() {
     let t = $('#cmpTray'); const list = cmp.get();
@@ -129,13 +129,13 @@
   document.addEventListener('click', (e) => {
     const a = e.target.closest('[data-compare]');
     if (a) { e.preventDefault(); const id = a.dataset.compare, list = cmp.get();
-      if (list.includes(id)) cmp.set(list.filter(x => x !== id)); else if (list.length >= 3) toast('You can compare up to 3 colleges. Remove one first.'); else cmp.set(list.concat(id)); }
+      if (list.includes(id)) cmp.set(list.filter(x => x !== id)); else if (list.length >= 3) toast('You can compare up to 3 universities. Remove one first.'); else cmp.set(list.concat(id)); }
     const r = e.target.closest('[data-cmp-remove]'); if (r) cmp.set(cmp.get().filter(x => x !== r.dataset.cmpRemove));
     if (e.target.closest('[data-cmp-clear]')) cmp.set([]);
-    const d = e.target.closest('.cmp-actions a.disabled'); if (d) { e.preventDefault(); toast('Add at least 2 colleges to compare.'); }
+    const d = e.target.closest('.cmp-actions a.disabled'); if (d) { e.preventDefault(); toast('Add at least 2 universities to compare.'); }
   });
   drawTray(); syncCompare();
-  // Compare page: picking a college reloads the page with it added
+  // Compare page: picking a university reloads the page with it added
   $$('[data-compare-add]').forEach(s => s.addEventListener('change', () => {
     if (!s.value) return; const ids = (s.dataset.ids ? s.dataset.ids.split(',') : []).concat(s.value);
     location.href = '/compare.php?ids=' + ids.map(encodeURIComponent).join(',');
@@ -152,7 +152,7 @@
     });
   });
 
-  /* ---------- College list: filters re-submit the form; quick search inside long filter lists ---------- */
+  /* ---------- University list: filters re-submit the form; quick search inside long filter lists ---------- */
   const ff = $('#filterForm');
   if (ff) {
     ff.addEventListener('change', (e) => { if (e.target.matches('input[type=checkbox]')) ff.submit(); });
@@ -170,7 +170,7 @@
   const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (target && target.classList.contains('exam-card')) { target.scrollIntoView({ block: 'center' }); target.style.boxShadow = '0 0 0 3px var(--accent)'; }
 
-  /* ---------- College page: highlight the section tab in view ---------- */
+  /* ---------- University page: highlight the section tab in view ---------- */
   const links = $$('.c-tabs a');
   if (links.length && 'IntersectionObserver' in window) {
     const obs = new IntersectionObserver((entries) => entries.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });

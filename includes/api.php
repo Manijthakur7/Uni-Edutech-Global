@@ -65,7 +65,7 @@ function public_uni(array $c): array {
         'photoCredit' => $c['photoCredit'] ? ['text' => $c['photoCredit'][0], 'url' => $c['photoCredit'][1]] : null,
         'session' => $c['session'], 'online' => $c['city'] === 'Online', 'streams' => $c['streams'], 'exams' => $c['exams'],
         'feesFrom' => $c['minFee'], 'feeNote' => $c['feeNote'] ?? null, 'feeSource' => $c['feeSource'] ?? null,
-        'courses' => array_map(fn($x) => ['course' => $x['course'], 'level' => $x['level'], 'stream' => $x['stream'], 'years' => $x['years'], 'firstYearFee' => $x['fee']], $c['courses']),
+        'courses' => array_map(fn($x) => ['course' => $x['course'], 'programme' => $x['programme'], 'level' => $x['level'], 'stream' => $x['stream'], 'years' => $x['years'], 'firstYearFee' => $x['fee']], $c['courses']),
         'placement' => ['average' => $p['avg'], 'averageLabel' => $p['avgLabel'] ?? 'Average package', 'highest' => $p['high'], 'highestLabel' => $p['highLabel'] ?? 'Highest package',
             'unit' => 'LPA', 'percentPlaced' => $p['pct'], 'note' => $c['placementNote'], 'source' => $c['placementSource']],
         'facts' => (object) array_combine(array_column($c['facts'], 0), array_column($c['facts'], 1)),
@@ -144,7 +144,7 @@ function handle_api(string $path, Store $store): void {
             foreach ($EP['courses'] as $c) {
                 $offered = colleges_offering($c['name']); if (!$offered) continue;
                 $out[] = ['name' => $c['name'], 'fullName' => $c['full'], 'stream' => $c['stream'], 'level' => $c['level'], 'years' => $c['years'],
-                    'universities' => array_map(fn($u) => ['id' => $u['id'], 'name' => $u['name'], 'firstYearFee' => current(array_filter($u['courses'], fn($x) => $x['course'] === $c['name']))['fee']], $offered)];
+                    'universities' => array_map(fn($u) => ['id' => $u['id'], 'name' => $u['name'], 'firstYearFee' => course_fee($u, $c['name'])], $offered)];
             }
             ok($out); return;
         }
