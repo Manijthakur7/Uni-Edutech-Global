@@ -77,7 +77,6 @@ $on = fn(string $page) => $active === $page ? ' class="active"' : '';
           </div>
         </div>
       </div>
-      <div class="nav-item"><a href="/compare.php"<?= $on('compare') ?>>Compare Universities</a></div>
       <div class="nav-item"><a href="/#news">News</a></div>
       <div class="nav-item"><a href="/colleges.php?partner=1" class="nav-hl">Admission <?= e($EP['admissionSession']) ?> <span class="pill-new">New</span></a></div>
     </div>
