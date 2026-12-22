@@ -61,15 +61,6 @@ $on = fn(string $page) => $active === $page ? ' class="active"' : '';
           <?php foreach ($EP['exams'] as $ex): ?><a href="/exams.php#<?= e($ex['id']) ?>"><?= e($ex['name']) ?></a><?php endforeach; ?>
         </div></div>
       </div>
-      <div class="nav-item has-mega"><a href="/colleges.php">Courses <i>▾</i></a>
-        <div class="mega mega-courses">
-          <?php foreach (offered_streams() as $s): ?>
-          <div><h5><?= e($s['name']) ?></h5>
-            <?php foreach ($EP['courses'] as $hc): if ($hc['stream'] !== $s['id'] || !colleges_offering($hc['name'])) continue; ?><a href="/colleges.php?<?= q(['course' => $hc['name']]) ?>"><?= e($hc['name']) ?></a><?php endforeach; ?>
-          </div>
-          <?php endforeach; ?>
-        </div>
-      </div>
       <div class="nav-item"><a href="/compare.php"<?= $on('compare') ?>>Compare Universities</a></div>
       <div class="nav-item"><a href="/#news">News</a></div>
       <div class="nav-item"><a href="/colleges.php?sort=rank">Rankings</a></div>
