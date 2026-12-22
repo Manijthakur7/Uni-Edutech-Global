@@ -601,9 +601,6 @@ return [
       'placementNote' => 'From lpu.in/placements.php: 3000+ LPU students secured packages of ₹10 Lakh to ₹2.5 Crore (batches 2021 to 2026); the average salary of the top 25% placed students is ₹10.23 Lakh; 2225+ recruiters and 6000+ offers from Fortune 500 companies. The LPU home page also mentions packages of up to ₹3 Crore (overseas). LPU does not publish an overall average package. Median ₹7.4 LPA and 86% placed (4,417 of 5,150) are for 4-year UG graduates of 2023-24, from LPU’s NIRF 2025 data as reported by Collegedunia; the 2-year PG median was ₹6.3 LPA (we could not open the NIRF file itself).',
       'placementSource' => 'https://www.lpu.in/placements.php',
       'facts' => [
-        ['NAAC grade', 'A++ (CGPA 3.68)'],
-        ['ARIIA (innovation)', '3rd in India'],
-        ['Students', '30,000+ incl. 3,000+ international'],
         ['Total programmes at the university', '150+ across 40+ disciplines'],
         ['Recruiters', '2,225+'],
         ['Avg. of top 25% placed', '₹10.23 LPA'],
@@ -891,7 +888,6 @@ return [
       'placementNote' => 'From shooliniuniversity.com: 900+ unique recruiters and 5000+ placements across all disciplines (recruiters include Airtel, HDFC Bank, Kotak Bank, Nestle, Genpact, Decathlon, Jio and Zomato). The highest recorded package is ₹42 LPA (B.Tech CSE, at Algo8), as stated on the university’s B.Tech CSE pages. From Shoolini’s official NIRF 2026 data (2024-25 graduates): 4-year UG median ₹4.5 LPA with 191 of 356 placed (54%); 2-year PG median ₹4.8 LPA with 290 of 441 placed; 3-year UG median ₹3.5 LPA. Many other graduates went for higher studies.',
       'placementSource' => 'https://shooliniuniversity.com/nirf',
       'facts' => [
-        ['NAAC grade', 'A+'],
         ['THE World University Rankings 2027', 'No.3 in India (451-500 globally)'],
         ['NIRF 2025 Pharmacy', '#44 in India'],
         ['Total programmes at the university', '150+'],

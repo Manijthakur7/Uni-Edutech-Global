@@ -1,5 +1,5 @@
 -- Uni Edutech admission website: database (MySQL 5.7+ / MariaDB 10.3+)
--- Generated 2026-12-22 10:23 UTC from includes/data.php. Import into an empty database.
+-- Generated 2026-12-22 10:25 UTC from includes/data.php. Import into an empty database.
 -- University facts and fees come from each university's official website; confirm fees before quoting them.
 
 SET NAMES utf8mb4;
@@ -899,20 +899,16 @@ INSERT INTO `university_courses` (`university_id`, `course_name`, `programme_nam
   ('smu-online', 'MA', NULL, NULL, 37500, 6);
 
 INSERT INTO `university_facts` (`university_id`, `label`, `value`, `sort_order`) VALUES
-  ('lpu', 'NAAC grade', 'A++ (CGPA 3.68)', 1),
-  ('lpu', 'ARIIA (innovation)', '3rd in India', 2),
-  ('lpu', 'Students', '30,000+ incl. 3,000+ international', 3),
-  ('lpu', 'Total programmes at the university', '150+ across 40+ disciplines', 4),
-  ('lpu', 'Recruiters', '2,225+', 5),
-  ('lpu', 'Avg. of top 25% placed', '₹10.23 LPA', 6),
-  ('lpu', 'Campus address', 'Jalandhar-Delhi G.T. Road, Phagwara, Punjab 144411', 7),
-  ('shoolini', 'NAAC grade', 'A+', 1),
-  ('shoolini', 'THE World University Rankings 2027', 'No.3 in India (451-500 globally)', 2),
-  ('shoolini', 'NIRF 2025 Pharmacy', '#44 in India', 3),
-  ('shoolini', 'Total programmes at the university', '150+', 4),
-  ('shoolini', 'Research', '1,900+ patents filed; 250+ international collaborations', 5),
-  ('shoolini', 'Recruiters', '900+', 6),
-  ('shoolini', 'Campus address', 'Solan-Oachghat-Kumarhatti Highway, Bajhol, Himachal Pradesh 173229', 7);
+  ('lpu', 'Total programmes at the university', '150+ across 40+ disciplines', 1),
+  ('lpu', 'Recruiters', '2,225+', 2),
+  ('lpu', 'Avg. of top 25% placed', '₹10.23 LPA', 3),
+  ('lpu', 'Campus address', 'Jalandhar-Delhi G.T. Road, Phagwara, Punjab 144411', 4),
+  ('shoolini', 'THE World University Rankings 2027', 'No.3 in India (451-500 globally)', 1),
+  ('shoolini', 'NIRF 2025 Pharmacy', '#44 in India', 2),
+  ('shoolini', 'Total programmes at the university', '150+', 3),
+  ('shoolini', 'Research', '1,900+ patents filed; 250+ international collaborations', 4),
+  ('shoolini', 'Recruiters', '900+', 5),
+  ('shoolini', 'Campus address', 'Solan-Oachghat-Kumarhatti Highway, Bajhol, Himachal Pradesh 173229', 6);
 
 INSERT INTO `news` (`title`, `tag`, `date_label`, `university_id`, `sort_order`) VALUES
   ('Admission Session 2027-28: apply to Lovely Professional University (LPU) through Uni Edutech counsellors', 'Admission 2027-28', '10 Oct 2026', 'lpu', 1),
