@@ -85,7 +85,24 @@
     modal.hidden = false; document.body.classList.add('modal-open');
     setTimeout(() => form.name.focus(), 50);
   }
-  function closeModal() { if (modal) { modal.hidden = true; document.body.classList.remove('modal-open'); } }
+  function closeModal() { if (modal) { modal.hidden = true; document.body.classList.remove('modal-open'); scheduleAuto(); } }
+
+  /* ---------- Free counselling popup: 30 s after the page opens and again 30 s after each close,
+     until the visitor sends an enquiry (then not again in this browser for 7 days) ---------- */
+  const AUTO_MS = 30000, SENT_KEY = 'ue_enquiry_sent', SENT_DAYS = 7;
+  let autoTimer = null;
+  const autoOff = () => /^\/leads\.php/.test(location.pathname) || Date.now() - (Number(store.get(SENT_KEY, 0)) || 0) < SENT_DAYS * 864e5;
+  function scheduleAuto() {
+    clearTimeout(autoTimer);
+    if (!modal || !form || autoOff()) return;
+    autoTimer = setTimeout(() => {
+      const a = document.activeElement;
+      const busy = !modal.hidden || document.hidden || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));
+      if (busy) { scheduleAuto(); return; }   // do not interrupt: try again in 30 s
+      openModal('counselling');
+    }, AUTO_MS);
+  }
+  scheduleAuto();
   if (modal) {
     modal.addEventListener('click', (e) => { if (e.target === modal || e.target.closest('[data-close]')) closeModal(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
@@ -112,6 +129,7 @@
       msg.className = 'form-msg err'; msg.textContent = 'No connection. Please try again, or call us on the number above.'; btn.disabled = false; return;
     }
     msg.className = 'form-msg ok'; msg.textContent = (UE.modes[mode] || UE.modes.counselling).done;
+    store.set(SENT_KEY, Date.now()); clearTimeout(autoTimer);   // enquiry sent: stop the automatic popup
     setTimeout(closeModal, 2200);
   });
   document.addEventListener('click', (e) => {
