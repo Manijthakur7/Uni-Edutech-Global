@@ -380,6 +380,30 @@ body:has(.cmp-tray.show) .float-help { bottom: 86px; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 /* ---------- Responsive ---------- */
+/* Exams menu: categories on the left, exams with guide links on the right */
+.mega-exams { min-width: 900px; grid-template-columns: 230px 1fr; gap: 0; padding: 0; overflow: hidden; }
+.mx-cats { background: #e8ebfd; padding: 12px 0; }
+.mx-cats a { padding: .55rem 22px; font-weight: 600; font-size: .9rem; color: #1d2939; position: relative; }
+.mx-cats a.on, .mx-cats a:hover { background: #fff; color: var(--primary); }
+.mx-cats a.on::after { content: ''; position: absolute; right: -1px; top: 50%; margin-top: -7px; border: 7px solid transparent; border-right-color: #fff; }
+.mx-panels { padding: 18px 26px 20px; }
+.mx-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 28px; }
+.mega .mx-exam a { padding: .32rem 0; font-size: .86rem; color: var(--muted); }
+.mega .mx-exam a.mx-name { color: var(--text); font-weight: 700; font-size: .9rem; }
+.mega .mx-exam a:hover, .mega .mx-all { color: var(--primary); }
+.mega .mx-all { display: inline-block; font-weight: 700; margin-top: 12px; }
+/* Exam guide page (exam.php) */
+.exam-layout { display: grid; grid-template-columns: 250px 1fr; gap: 24px; align-items: start; }
+.exam-side { padding: 14px; position: sticky; top: 120px; display: flex; flex-direction: column; gap: 2px; }
+.exam-side h5 { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin: 4px 8px 8px; }
+.exam-side > a:not(.btn) { padding: .5rem 8px; border-radius: 8px; font-size: .9rem; color: var(--text); }
+.exam-side > a:not(.btn):hover { background: var(--primary-soft); color: var(--primary); }
+.exam-side .btn { margin-top: 10px; }
+.exam-main .card { margin-bottom: 18px; }
+.exam-sec { scroll-margin-top: 130px; }
+.exam-points { margin: 10px 0 14px 1.2rem; display: grid; gap: 8px; }
+.exam-points li { line-height: 1.55; }
+
 /* Academics menu (dark, like the LPU Academics menu) and the academics.php page */
 .mega-acad { min-width: 720px; grid-template-columns: 1fr 1fr; gap: 0 28px; background: #1d1d1f; padding: 18px 22px 22px; }
 .mega-acad h5 { background: #333336; color: #fff; font-size: .78rem; letter-spacing: .04em; padding: 11px 12px; margin: 0 0 6px; border-radius: 2px; min-height: 38px; }
@@ -412,10 +436,21 @@ body:has(.cmp-tray.show) .float-help { bottom: 86px; }
   .foot-brand { grid-column: 1 / -1; }
   .mega-courses { min-width: 680px; grid-template-columns: repeat(3, 1fr); }
   .mega-acad { min-width: 640px; }
+  .mega-exams { min-width: 760px; grid-template-columns: 200px 1fr; }
+  .mx-grid { grid-template-columns: repeat(2, 1fr); }
   .acad-layout { grid-template-columns: 240px 1fr; }
 }
 @media (max-width: 900px) {
   .acad-layout { grid-template-columns: 1fr; }
+  .exam-layout { grid-template-columns: 1fr; }
+  .exam-side { position: static; }
+  .mega-exams, .has-mega.expanded .mega-exams { grid-template-columns: 1fr; padding: 8px 20px 14px; }
+  .mx-cats { display: none; }
+  .mx-panels { padding: 0; }
+  .mega-exams .mx-panel { display: block !important; }
+  .mx-grid { grid-template-columns: 1fr 1fr; gap: 4px 16px; }
+  .mega .mx-exam a:not(.mx-name), .mega .mx-all { display: none; }
+  .mega .mx-exam a.mx-name { color: #d0d5dd; font-weight: 500; }
   .acad-side { position: static; max-height: 320px; }
   .mega-acad, .has-mega.expanded .mega-acad { background: #16233d; padding: 8px 20px 14px; }
   .mega-acad h5 { background: transparent; color: #98a2b3; padding: 0; min-height: 0; }

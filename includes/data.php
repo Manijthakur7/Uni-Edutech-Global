@@ -111,7 +111,44 @@ return [
       'mode' => 'Online (CBT)',
       'applyBy' => 'Nov 2026',
       'examDate' => 'Jan & Apr 2027',
-      'result' => 'Feb & Apr 2027'
+      'result' => 'Feb & Apr 2027',
+      'guide' => [
+        'official' => 'https://jeemain.nta.nic.in/',
+        'papersUrl' => 'https://jeemain.nta.nic.in/',
+        'eligibility' => [
+          'Class 12 (or equivalent) passed in the previous two years, or appearing in the exam year.',
+          'No age limit.',
+          'For B.E./B.Tech: Physics and Mathematics are compulsory, with Chemistry, Biology, Biotechnology or a technical vocational subject.',
+          'For NITs, IIITs and other centrally funded institutes you also need 75% in Class 12 (65% for SC/ST) or a place in the top 20 percentile of your board.',
+          'Private universities such as LPU also accept JEE Main scores for B.Tech admission.'
+        ],
+        'syllabus' => [
+          'Paper 1 (B.E./B.Tech): Physics, Chemistry and Mathematics from the Class 11 and 12 (NCERT) syllabus.',
+          'Physics: mechanics, thermodynamics, electrostatics, magnetism, optics, modern physics and experimental skills.',
+          'Chemistry: physical, organic and inorganic chemistry.',
+          'Mathematics: algebra, calculus, coordinate geometry, vectors and 3D geometry, trigonometry, statistics and probability.',
+          'Paper 2A (B.Arch) adds Aptitude and Drawing; Paper 2B (B.Planning) adds planning-based questions.',
+          'The official chapter-wise syllabus is in the NTA information bulletin.'
+        ],
+        'pattern' => [
+          'Paper 1: 75 questions, 300 marks, 3 hours, computer-based test.',
+          '25 questions per subject: 20 multiple-choice and 5 numerical-value questions, all compulsory.',
+          'Marking: +4 for a correct answer, −1 for a wrong answer, 0 if not attempted.',
+          'Held in two sessions (January and April); your better score is used.',
+          'Paper 2A (B.Arch): Mathematics 25, Aptitude 50 and Drawing 2 questions, 400 marks.'
+        ],
+        'prepare' => [
+          'Finish the NCERT Class 11 and 12 books first — most questions build directly on them.',
+          'Make a weekly plan that covers all three subjects, with one or two days for revision.',
+          'Practise numerical-value questions daily; there are no options to guess from.',
+          'Take full-length timed mock tests and analyse every mistake.',
+          'Solve the previous years’ papers released by NTA, shift by shift.'
+        ],
+        'papers' => [
+          'NTA publishes every shift’s question paper with its answer key on the official JEE Main website after the exam.',
+          'Free mock tests are available on NTA’s National Test Abhyas app.'
+        ]
+      ]
     ],
     [
       'id' => 'jee-advanced',
@@ -122,7 +159,37 @@ return [
       'mode' => 'Online (CBT)',
       'applyBy' => 'May 2027',
       'examDate' => 'May 2027',
-      'result' => 'Jun 2027'
+      'result' => 'Jun 2027',
+      'guide' => [
+        'official' => 'https://jeeadv.ac.in/',
+        'papersUrl' => 'https://jeeadv.ac.in/archive.html',
+        'eligibility' => [
+          'You must be among the top candidates in JEE Main Paper 1 (about 2.5 lakh across all categories).',
+          'At most two attempts, in two consecutive years.',
+          'An upper age limit applies (relaxed for SC, ST and PwD candidates) — check the official brochure.',
+          'For IIT admission: 75% in Class 12 (65% for SC/ST/PwD) or a place in the top 20 percentile of your board.'
+        ],
+        'syllabus' => [
+          'Physics, Chemistry and Mathematics at Class 11–12 level, asked at a deeper, more conceptual level than JEE Main.',
+          'The official syllabus is published on the JEE Advanced website and differs slightly from JEE Main.'
+        ],
+        'pattern' => [
+          'Two compulsory papers (Paper 1 and Paper 2), 3 hours each, computer-based, on the same day.',
+          'Each paper has separate Physics, Chemistry and Mathematics sections.',
+          'Question types and marking change every year: single-correct, multiple-correct (with partial marks), numerical and matching questions.',
+          'Negative marking applies to some question types.',
+          'Used for admission to the IITs.'
+        ],
+        'prepare' => [
+          'Build strong concepts — JEE Advanced tests application, not memory.',
+          'Practise multi-concept and multiple-correct questions, and learn the partial-marking rules.',
+          'Solve the official past papers from the JEE Advanced archive in exam timing.',
+          'Prepare together with JEE Main: the same base, with more depth.'
+        ],
+        'papers' => [
+          'Official question papers and answer keys of past years are in the JEE Advanced archive.'
+        ]
+      ]
     ],
     [
       'id' => 'bitsat',
@@ -133,7 +200,37 @@ return [
       'mode' => 'Online (CBT)',
       'applyBy' => 'Apr 2027',
       'examDate' => 'May–Jun 2027',
-      'result' => 'Jun 2027'
+      'result' => 'Jun 2027',
+      'guide' => [
+        'official' => 'https://www.bitsadmission.com/',
+        'papersUrl' => 'https://www.bitsadmission.com/',
+        'eligibility' => [
+          'Class 12 passed in the previous year, or appearing this year, with Physics, Chemistry and Mathematics (Biology for B.Pharm) and adequate English.',
+          'At least 75% aggregate in Physics, Chemistry and Mathematics (PCB for B.Pharm), with at least 60% in each subject.',
+          'First-rank holders of central and state boards get direct admission.'
+        ],
+        'syllabus' => [
+          'Physics, Chemistry and Mathematics (or Biology) at NCERT Class 11–12 level.',
+          'English Proficiency: grammar, vocabulary, reading comprehension.',
+          'Logical Reasoning: verbal and non-verbal reasoning.'
+        ],
+        'pattern' => [
+          'Computer-based, 3 hours, 130 questions.',
+          'Physics 30, Chemistry 30, English 10, Logical Reasoning 20, Mathematics or Biology 40.',
+          'Marking: +3 for a correct answer, −1 for a wrong answer.',
+          '12 bonus questions if you answer all 130 within time (you cannot then change earlier answers).',
+          'Held in two sessions; your better score is used.'
+        ],
+        'prepare' => [
+          'Speed matters — about 1.4 minutes per question. Practise timed sectional tests.',
+          'Do not skip English and Logical Reasoning; they are easy marks.',
+          'Revise NCERT formulas and reactions daily.',
+          'Take the official BITS practice test before the exam.'
+        ],
+        'papers' => [
+          'BITS does not publish past papers. Registered candidates get an official practice test on the BITS admission website.'
+        ]
+      ]
     ],
     [
       'id' => 'mht-cet',
@@ -144,7 +241,36 @@ return [
       'mode' => 'Online (CBT)',
       'applyBy' => 'Feb 2027',
       'examDate' => 'Apr–May 2027',
-      'result' => 'Jun 2027'
+      'result' => 'Jun 2027',
+      'guide' => [
+        'official' => 'https://cetcell.mahacet.org/',
+        'papersUrl' => 'https://cetcell.mahacet.org/',
+        'eligibility' => [
+          'Class 12 with Physics and Mathematics, plus Chemistry, Biotechnology, Biology or a technical vocational subject.',
+          'At least 45% in these subjects (40% for reserved categories of Maharashtra).',
+          'Maharashtra domicile for state-quota seats; all-India candidates can apply for the remaining seats.'
+        ],
+        'syllabus' => [
+          'PCM group: Physics, Chemistry and Mathematics; PCB group: Physics, Chemistry and Biology.',
+          'Based on the Maharashtra State Board syllabus — about 20% from Class 11 and 80% from Class 12.'
+        ],
+        'pattern' => [
+          'Computer-based, 3 hours in two papers.',
+          'Paper 1: Mathematics, 50 questions of 2 marks each (90 minutes).',
+          'Paper 2: Physics 50 + Chemistry 50 questions of 1 mark each (90 minutes).',
+          'Total 200 marks. No negative marking.',
+          'PCB group: Biology (100 questions, 1 mark each) instead of Mathematics.'
+        ],
+        'prepare' => [
+          'Use the Maharashtra State Board textbooks, especially Class 12.',
+          'There is no negative marking, so attempt every question.',
+          'Work on Mathematics speed — it carries 100 of the 200 marks.',
+          'Practise with the mock tests on the State CET Cell website.'
+        ],
+        'papers' => [
+          'The State CET Cell publishes question papers and answer keys on its official website.'
+        ]
+      ]
     ],
     [
       'id' => 'gate',
@@ -155,7 +281,36 @@ return [
       'mode' => 'Online (CBT)',
       'applyBy' => 'Oct 2026',
       'examDate' => 'Feb 2027',
-      'result' => 'Mar 2027'
+      'result' => 'Mar 2027',
+      'guide' => [
+        'official' => 'https://gate2026.iitg.ac.in/',
+        'papersUrl' => 'https://gate2026.iitg.ac.in/',
+        'eligibility' => [
+          'Bachelor’s degree holders, and students in the third or higher year of an undergraduate degree.',
+          'Open to engineering, technology, architecture, science, commerce, arts and humanities students.',
+          'No age limit. You can write one paper or two papers from the allowed combinations.'
+        ],
+        'syllabus' => [
+          'About 30 subject papers, such as Computer Science (CS), Electronics (EC), Electrical (EE), Mechanical (ME), Civil (CE), Data Science & AI (DA) and Biotechnology (BT).',
+          'Every paper has a common General Aptitude section plus the subject syllabus published on the GATE website.'
+        ],
+        'pattern' => [
+          'Computer-based, 3 hours, 65 questions, 100 marks.',
+          'General Aptitude: 10 questions (15 marks); subject: 55 questions (85 marks).',
+          'Question types: multiple-choice (MCQ), multiple-select (MSQ) and numerical-answer (NAT).',
+          'Negative marking only for MCQs: 1/3 mark for 1-mark questions, 2/3 mark for 2-mark questions.',
+          'Used for M.Tech admission, PSU jobs and scholarships; the score is valid for 3 years.'
+        ],
+        'prepare' => [
+          'Follow your paper’s official syllabus subject by subject, using standard textbooks.',
+          'Practise with the on-screen virtual calculator used in the exam.',
+          'Do not ignore General Aptitude — 15 easy marks.',
+          'Solve at least the last 10 years’ papers for your subject.'
+        ],
+        'papers' => [
+          'Previous years’ question papers and answer keys are on the official GATE website of the organising IIT (it changes every year).'
+        ]
+      ]
     ],
     [
       'id' => 'neet-ug',
@@ -166,7 +321,35 @@ return [
       'mode' => 'Offline (Pen & Paper)',
       'applyBy' => 'Mar 2027',
       'examDate' => 'May 2027',
-      'result' => 'Jun 2027'
+      'result' => 'Jun 2027',
+      'guide' => [
+        'official' => 'https://neet.nta.nic.in/',
+        'papersUrl' => 'https://neet.nta.nic.in/',
+        'eligibility' => [
+          'Class 12 with Physics, Chemistry, Biology/Biotechnology and English.',
+          'At least 50% in Physics, Chemistry and Biology together (40% for SC/ST/OBC, 45% for PwD).',
+          'Minimum age 17 years by 31 December of the admission year. No upper age limit.',
+          'Needed for MBBS, BDS and AYUSH courses, and for B.Sc Nursing at many institutes.'
+        ],
+        'syllabus' => [
+          'Physics, Chemistry and Biology (Botany and Zoology) from the Class 11 and 12 (NCERT) syllabus.',
+          'The official syllabus is published by the National Medical Commission.'
+        ],
+        'pattern' => [
+          'Pen-and-paper (OMR), 3 hours, 180 questions, 720 marks.',
+          'Physics 45, Chemistry 45 and Biology 90 questions, all compulsory.',
+          'Marking: +4 for a correct answer, −1 for a wrong answer.'
+        ],
+        'prepare' => [
+          'Read the NCERT Biology books line by line — Biology carries half the marks.',
+          'Practise Physics numericals every day.',
+          'Revise Chemistry reactions and NCERT examples.',
+          'Take full mock tests on an OMR sheet in 3 hours.'
+        ],
+        'papers' => [
+          'NTA publishes the question paper and answer key on the official NEET website after the exam.'
+        ]
+      ]
     ],
     [
       'id' => 'cat',
@@ -177,7 +360,36 @@ return [
       'mode' => 'Online (CBT)',
       'applyBy' => 'Sep 2026',
       'examDate' => 'Nov 2026',
-      'result' => 'Jan 2027'
+      'result' => 'Jan 2027',
+      'guide' => [
+        'official' => 'https://iimcat.ac.in/',
+        'papersUrl' => 'https://iimcat.ac.in/',
+        'eligibility' => [
+          'Bachelor’s degree with at least 50% marks (45% for SC, ST and PwD) from a recognised university.',
+          'Final-year students can also apply.'
+        ],
+        'syllabus' => [
+          'Verbal Ability & Reading Comprehension (VARC): passages, para-jumbles, para summary, odd sentence out.',
+          'Data Interpretation & Logical Reasoning (DILR): sets on tables, charts, arrangements and games.',
+          'Quantitative Ability (QA): arithmetic, algebra, geometry, number system and modern maths.',
+          'The IIMs do not publish an official syllabus.'
+        ],
+        'pattern' => [
+          'Computer-based, 120 minutes: three sections of 40 minutes each, in a fixed order.',
+          'About 68 questions in CAT 2025: VARC 24, DILR 22, QA 22.',
+          'Multiple-choice: +3 for a correct answer, −1 for a wrong answer. Type-in-the-answer questions have no negative marking.',
+          'Used by the IIMs and many other B-schools.'
+        ],
+        'prepare' => [
+          'Read daily (editorials, long-form articles) to build reading speed.',
+          'Solve DILR sets every day; choosing which sets to attempt is a key skill.',
+          'Revise QA fundamentals and practise mixed-topic tests.',
+          'Take full mocks with the 40-minute section timing and review each one.'
+        ],
+        'papers' => [
+          'The IIMs do not publish full past papers. An official mock test is released on the CAT website before the exam.'
+        ]
+      ]
     ],
     [
       'id' => 'xat',
@@ -188,7 +400,35 @@ return [
       'mode' => 'Online (CBT)',
       'applyBy' => 'Dec 2026',
       'examDate' => 'Jan 2027',
-      'result' => 'Jan 2027'
+      'result' => 'Jan 2027',
+      'guide' => [
+        'official' => 'https://xatonline.in/',
+        'papersUrl' => 'https://xatonline.in/',
+        'eligibility' => [
+          'Bachelor’s degree in any discipline, or in the final year of one.'
+        ],
+        'syllabus' => [
+          'Verbal & Logical Ability, Decision Making, Quantitative Ability & Data Interpretation.',
+          'General Knowledge (current affairs and static GK).'
+        ],
+        'pattern' => [
+          'Computer-based. Part 1 (about 170 minutes): Verbal & Logical Ability, Decision Making, and Quantitative Ability & Data Interpretation.',
+          'Part 2: General Knowledge, about 25 questions in a short separate slot.',
+          'About 95 questions in total.',
+          'Marking: +1 for a correct answer, −0.25 for a wrong answer; no negative marking in General Knowledge.',
+          'A small penalty applies for leaving many questions unanswered.',
+          'Used by XLRI and many other B-schools.'
+        ],
+        'prepare' => [
+          'Decision Making is unique to XAT — practise business and ethical case questions.',
+          'Read regularly for the verbal section, which is often tough.',
+          'Keep up with current affairs for the GK section.',
+          'Take the official mock test and full-length mocks.'
+        ],
+        'papers' => [
+          'An official mock test is available on the XAT website.'
+        ]
+      ]
     ],
     [
       'id' => 'mat',
@@ -199,7 +439,31 @@ return [
       'mode' => 'Online / Paper',
       'applyBy' => 'Rolling',
       'examDate' => 'Feb, May, Sep, Dec',
-      'result' => 'Within 2 weeks'
+      'result' => 'Within 2 weeks',
+      'guide' => [
+        'official' => 'https://mat.aima.in/',
+        'papersUrl' => 'https://mat.aima.in/',
+        'eligibility' => [
+          'Bachelor’s degree in any discipline; final-year students can apply.'
+        ],
+        'syllabus' => [
+          'Language Comprehension, Intelligence & Critical Reasoning, Mathematical Skills, Data Analysis & Sufficiency, and Economic & Business Environment.'
+        ],
+        'pattern' => [
+          '150 questions (30 in each of 5 sections), 120 minutes.',
+          'Marking: +1 for a correct answer, −0.25 for a wrong answer.',
+          'Held several times a year, as a paper-based, computer-based or internet-based (from home) test.',
+          'The Economic & Business Environment section is not counted in the composite score.'
+        ],
+        'prepare' => [
+          'Practise speed — about 48 seconds per question.',
+          'Focus on the four scored sections first.',
+          'Take timed mock tests and keep the negative marking in mind.'
+        ],
+        'papers' => [
+          'Sample papers and mock tests are on the official MAT (AIMA) website.'
+        ]
+      ]
     ],
     [
       'id' => 'cuet-ug',
@@ -210,7 +474,33 @@ return [
       'mode' => 'Online (CBT)',
       'applyBy' => 'Mar 2027',
       'examDate' => 'May–Jun 2027',
-      'result' => 'Jul 2027'
+      'result' => 'Jul 2027',
+      'guide' => [
+        'official' => 'https://cuet.nta.nic.in/',
+        'papersUrl' => 'https://cuet.nta.nic.in/',
+        'eligibility' => [
+          'Class 12 passed or appearing. No age limit.',
+          'Each university sets its own programme eligibility (subjects and marks).'
+        ],
+        'syllabus' => [
+          'Languages: reading comprehension, vocabulary and grammar.',
+          'Domain subjects (e.g., Physics, Accountancy, History): based on the NCERT Class 12 syllabus.',
+          'General Test: general knowledge, current affairs, mental ability, numerical ability and logical reasoning.'
+        ],
+        'pattern' => [
+          'Computer-based. Choose up to 5 subjects (languages, domain subjects and the General Test).',
+          '50 questions per test, all compulsory, 60 minutes per test.',
+          'Marking: +5 for a correct answer, −1 for a wrong answer.'
+        ],
+        'prepare' => [
+          'Choose your subjects according to the programmes and universities you want.',
+          'Study the NCERT Class 12 books for your domain subjects.',
+          'Practise with NTA’s mock tests to get used to the computer-based format.'
+        ],
+        'papers' => [
+          'Mock tests and earlier papers are available from NTA on the official CUET website.'
+        ]
+      ]
     ],
     [
       'id' => 'clat',
@@ -221,7 +511,32 @@ return [
       'mode' => 'Offline (Pen & Paper)',
       'applyBy' => 'Nov 2026',
       'examDate' => 'Dec 2026',
-      'result' => 'Dec 2026'
+      'result' => 'Dec 2026',
+      'guide' => [
+        'official' => 'https://consortiumofnlus.ac.in/',
+        'papersUrl' => 'https://consortiumofnlus.ac.in/',
+        'eligibility' => [
+          'CLAT UG: Class 12 with at least 45% (40% for SC/ST); students appearing in Class 12 can apply. No upper age limit.',
+          'CLAT PG (LL.M.): LL.B. with at least 50% (45% for SC/ST).'
+        ],
+        'syllabus' => [
+          'English Language, Current Affairs including General Knowledge, Legal Reasoning, Logical Reasoning and Quantitative Techniques.',
+          'All sections are passage-based.'
+        ],
+        'pattern' => [
+          'CLAT UG: 120 questions, 120 marks, 2 hours, pen-and-paper.',
+          'Marking: +1 for a correct answer, −0.25 for a wrong answer.',
+          'Used for admission to the National Law Universities and many private law schools.'
+        ],
+        'prepare' => [
+          'Read a national newspaper every day for current affairs and reading speed.',
+          'Practise passage-based legal reasoning — apply the given principle, not outside knowledge.',
+          'Solve the Consortium’s previous papers in 2 hours.'
+        ],
+        'papers' => [
+          'The Consortium of NLUs publishes previous question papers on its official website.'
+        ]
+      ]
     ],
     [
       'id' => 'nid-dat',
@@ -232,7 +547,30 @@ return [
       'mode' => 'Offline',
       'applyBy' => 'Nov 2026',
       'examDate' => 'Jan 2027',
-      'result' => 'Mar 2027'
+      'result' => 'Mar 2027',
+      'guide' => [
+        'official' => 'https://admissions.nid.edu/',
+        'papersUrl' => 'https://admissions.nid.edu/',
+        'eligibility' => [
+          'B.Des: Class 12 passed or appearing, in any stream. An age limit applies (relaxed for reserved categories).',
+          'M.Des: a bachelor’s degree.'
+        ],
+        'syllabus' => [
+          'There is no fixed syllabus. The test checks drawing and sketching, visualisation, observation, creativity, colour sense and design awareness, plus general knowledge.'
+        ],
+        'pattern' => [
+          'Two stages: DAT Prelims, a written test of design aptitude with objective and subjective questions.',
+          'DAT Mains for shortlisted candidates: studio test and interview or portfolio review.'
+        ],
+        'prepare' => [
+          'Sketch every day — people, objects and spaces from observation.',
+          'Practise creative and visual-thinking exercises against the clock.',
+          'Follow design, art and current affairs news.'
+        ],
+        'papers' => [
+          'Check NID’s admissions portal for sample questions and the latest admission brochure.'
+        ]
+      ]
     ]
   ],
   'cities' => [

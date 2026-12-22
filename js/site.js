@@ -30,6 +30,18 @@
   }
   window.addEventListener('scroll', () => { const h = $('#siteHeader'); if (h) h.classList.toggle('scrolled', scrollY > 10); }, { passive: true });
 
+  /* ---------- Exams menu: pointing at a category shows its exams ---------- */
+  $$('.mega-exams').forEach(menu => {
+    const show = (id) => {
+      $$('[data-mx]', menu).forEach(a => a.classList.toggle('on', a.dataset.mx === id));
+      $$('[data-mx-panel]', menu).forEach(p => { p.hidden = p.dataset.mxPanel !== id; });
+    };
+    $$('[data-mx]', menu).forEach(a => {
+      a.addEventListener('mouseenter', () => show(a.dataset.mx));
+      a.addEventListener('focus', () => show(a.dataset.mx));
+    });
+  });
+
   /* ---------- Search suggestions ---------- */
   function suggestions(q) {
     q = q.trim().toLowerCase(); if (!q) return [];
@@ -37,7 +49,7 @@
     return [
       ...UE.colleges.filter(c => hit(c.name) || hit(c.city)).slice(0, 5).map(c => ({ label: c.name, sub: c.city + ' · University', href: '/college.php?id=' + encodeURIComponent(c.id) })),
       ...UE.courses.filter(c => hit(c.name) || hit(c.full)).slice(0, 3).map(c => ({ label: c.name, sub: c.full + ' · Course', href: '/colleges.php?course=' + encodeURIComponent(c.name) })),
-      ...UE.exams.filter(x => hit(x.name) || hit(x.full)).slice(0, 3).map(x => ({ label: x.name, sub: x.full + ' · Exam', href: '/exams.php#' + x.id }))
+      ...UE.exams.filter(x => hit(x.name) || hit(x.full)).slice(0, 3).map(x => ({ label: x.name, sub: x.full + ' · Exam', href: '/exam.php?id=' + encodeURIComponent(x.id) }))
     ].slice(0, 8);
   }
   $$('.search-box').forEach(form => {

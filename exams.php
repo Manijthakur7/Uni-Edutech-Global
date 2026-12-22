@@ -28,7 +28,7 @@ $examStreams = array_values(array_filter($EP['streams'], fn($s) => (bool) array_
       $forCourses = array_column(array_filter($EP['courses'], fn($c) => in_array($x['name'], $c['exams'], true)), 'name');
       $st = stream_info($x['stream']); ?>
     <article class="card exam-card" id="<?= e($x['id']) ?>" data-stream="<?= e($x['stream']) ?>">
-      <div class="exam-top"><div class="exam-ico"><?= $st['icon'] ?></div><div><h3><?= e($x['name']) ?> 2027</h3><small><?= e($x['full']) ?></small></div></div>
+      <div class="exam-top"><div class="exam-ico"><?= $st['icon'] ?></div><div><h3><a href="/exam.php?id=<?= e($x['id']) ?>"><?= e($x['name']) ?> 2027</a></h3><small><?= e($x['full']) ?></small></div></div>
       <div><span class="badge blue"><?= e($x['level']) ?></span> <span class="badge"><?= e($x['mode']) ?></span> <span class="badge"><?= e($st['name']) ?></span></div>
       <div class="exam-dates"><div><span>Apply by*</span><b><?= e($x['applyBy']) ?></b></div><div><span>Exam date*</span><b><?= e($x['examDate']) ?></b></div><div><span>Result*</span><b><?= e($x['result']) ?></b></div><div><span>For courses</span><b><?= e(implode(', ', $forCourses) ?: '—') ?></b></div></div>
       <div><b class="small">Partner universities accepting <?= e($x['name']) ?></b>
@@ -36,7 +36,7 @@ $examStreams = array_values(array_filter($EP['streams'], fn($s) => (bool) array_
           <?php foreach (array_slice($accepting, 0, 5) as $c): ?><a class="chip" href="/college.php?id=<?= e($c['id']) ?>"><?= logo($c, 'xs') ?> <?= e($c['name']) ?></a><?php endforeach; ?>
           <?php if (!$accepting): ?><span class="muted small">None listed yet</span><?php endif; ?>
         </div></div>
-      <div class="prog-links"><a class="link" href="/colleges.php?<?= q(['exam' => $x['name']]) ?>">All <?= count($accepting) ?> universities →</a><a class="link" href="#" data-enquire="counselling" data-course="<?= e($forCourses[0] ?? '') ?>">Get exam guidance</a></div>
+      <div class="prog-links"><a class="link" href="/exam.php?id=<?= e($x['id']) ?>">Full exam guide →</a><a class="link" href="/colleges.php?<?= q(['exam' => $x['name']]) ?>">All <?= count($accepting) ?> universities →</a><a class="link" href="#" data-enquire="counselling" data-course="<?= e($forCourses[0] ?? '') ?>">Get exam guidance</a></div>
     </article>
     <?php endforeach; ?>
   </div>

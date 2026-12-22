@@ -29,7 +29,7 @@ $examStreams = array_values(array_filter($EP['streams'], fn($s) => (bool) array_
       </form>
       <div class="hero-chips"><span>Popular:</span>
         <?php foreach (['B.Tech', 'MBA', 'BBA', 'BCA', 'B.Com'] as $c): ?><a href="/colleges.php?<?= q(['course' => $c]) ?>"><?= e($c) ?></a><?php endforeach; ?>
-        <?php foreach (array_slice($EP['exams'], 0, 3) as $x): ?><a href="/exams.php#<?= e($x['id']) ?>"><?= e($x['name']) ?></a><?php endforeach; ?>
+        <?php foreach (array_slice($EP['exams'], 0, 3) as $x): ?><a href="/exam.php?id=<?= e($x['id']) ?>"><?= e($x['name']) ?></a><?php endforeach; ?>
       </div>
       <div class="hero-stats">
         <div><b><?= count($cols) ?></b><span>Partner Universities</span></div>
@@ -101,7 +101,7 @@ $examStreams = array_values(array_filter($EP['streams'], fn($s) => (bool) array_
           <div class="exam-top"><div class="exam-ico"><?= stream_info($x['stream'])['icon'] ?></div><div><h3><?= e($x['name']) ?></h3><small><?= e($x['full']) ?></small></div></div>
           <div><span class="badge blue"><?= e($x['level']) ?></span> <span class="badge"><?= e($x['mode']) ?></span></div>
           <div class="exam-dates"><div><span>Apply by*</span><b><?= e($x['applyBy']) ?></b></div><div><span>Exam date*</span><b><?= e($x['examDate']) ?></b></div></div>
-          <div class="prog-links"><a class="link" href="/exams.php#<?= e($x['id']) ?>">Exam details</a><a class="link" href="/colleges.php?<?= q(['exam' => $x['name']]) ?>">Accepting universities</a></div></div>
+          <div class="prog-links"><a class="link" href="/exam.php?id=<?= e($x['id']) ?>">Exam details</a><a class="link" href="/colleges.php?<?= q(['exam' => $x['name']]) ?>">Accepting universities</a></div></div>
         <?php endforeach; ?>
       </div>
       <?php endforeach; ?>

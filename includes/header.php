@@ -57,9 +57,25 @@ $on = fn(string $page) => $active === $page ? ' class="active"' : '';
         </div>
       </div>
       <div class="nav-item has-mega"><a href="/exams.php"<?= $on('exams') ?>>Exams <i>▾</i></a>
-        <div class="mega mega-sm"><div class="mega-col cols-2">
-          <?php foreach ($EP['exams'] as $ex): ?><a href="/exams.php#<?= e($ex['id']) ?>"><?= e($ex['name']) ?></a><?php endforeach; ?>
-        </div></div>
+        <div class="mega mega-exams">
+          <div class="mx-cats">
+            <?php foreach (exam_streams() as $i => $s): ?><a href="/exams.php" data-mx="<?= e($s['id']) ?>"<?= $i ? '' : ' class="on"' ?>><?= e($s['name']) ?></a><?php endforeach; ?>
+          </div>
+          <div class="mx-panels">
+            <?php foreach (exam_streams() as $i => $s): ?>
+            <div class="mx-panel" data-mx-panel="<?= e($s['id']) ?>"<?= $i ? ' hidden' : '' ?>>
+              <div class="mx-grid">
+                <?php foreach ($EP['exams'] as $ex): if ($ex['stream'] !== $s['id']) continue; ?>
+                <div class="mx-exam"><a class="mx-name" href="/exam.php?id=<?= e($ex['id']) ?>"><?= e($ex['name']) ?></a>
+                  <?php foreach (exam_sections() as $sid => $label): ?><a href="/exam.php?id=<?= e($ex['id']) ?>#<?= e($sid) ?>"><?= e($label) ?></a><?php endforeach; ?>
+                </div>
+                <?php endforeach; ?>
+              </div>
+              <a class="mx-all" href="/exams.php">View all</a>
+            </div>
+            <?php endforeach; ?>
+          </div>
+        </div>
       </div>
       <div class="nav-item"><a href="/compare.php"<?= $on('compare') ?>>Compare Universities</a></div>
       <div class="nav-item"><a href="/#news">News</a></div>

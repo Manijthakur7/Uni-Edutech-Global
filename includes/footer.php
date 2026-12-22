@@ -27,7 +27,7 @@ $clientData = [
     <p><?= e($brand['tagline']) ?> Explore universities, compare courses and fees, and get free admission counselling.</p>
     <p>📞 <?= e($brand['phone']) ?><br>✉️ <a href="mailto:<?= e($brand['email']) ?>"><?= e($brand['email']) ?></a><br>📍 <?= e($brand['address']) ?></p></div>
   <div><h5>Top Universities</h5><?php foreach (array_slice($EP['colleges'], 0, 6) as $fc): ?><a href="/college.php?id=<?= e($fc['id']) ?>"><?= e($fc['name']) ?></a><?php endforeach; ?></div>
-  <div><h5>Top Exams</h5><?php foreach (array_slice($EP['exams'], 0, 6) as $x): ?><a href="/exams.php#<?= e($x['id']) ?>"><?= e($x['name']) ?></a><?php endforeach; ?></div>
+  <div><h5>Top Exams</h5><?php foreach (array_slice($EP['exams'], 0, 6) as $x): ?><a href="/exam.php?id=<?= e($x['id']) ?>"><?= e($x['name']) ?></a><?php endforeach; ?></div>
   <div><h5>Explore</h5><?php foreach (array_slice(offered_streams(), 0, 6) as $s): ?><a href="/colleges.php?stream=<?= e($s['id']) ?>"><?= e($s['name']) ?> Universities</a><?php endforeach; ?></div>
   <div><h5><?= e($brand['name']) ?></h5><a href="/#about">About Us</a><a href="#" data-enquire="counselling">Contact Us</a><a href="/compare.php">Compare Universities</a><a href="#" data-enquire="review">Write a Review</a><a href="/leads.php">Enquiries (Admin)</a></div>
 </div><div class="container foot-bottom">© <?= date('Y') ?> <?= e($brand['name']) ?>. All rights reserved. · Partner university details (LPU, Shoolini, Bennett, Manipal University Jaipur and Sikkim Manipal University online) are from their official websites; fees can change, so confirm before applying.</div></footer>

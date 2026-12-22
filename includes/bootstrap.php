@@ -63,7 +63,9 @@ function load_from_db(PDO $db): array {
         'admissionSession' => $set['admission_session'] ?? '',
         'streams' => array_map(fn($s) => ['id' => $s['id'], 'name' => $s['name'], 'icon' => $s['icon']], $rows('SELECT * FROM streams ORDER BY sort_order')),
         'courses' => array_map(fn($c) => ['name' => $c['name'], 'full' => $c['full_name'], 'stream' => $c['stream_id'], 'level' => $c['level'], 'years' => $num($c['years']), 'exams' => array_column($courseExams[$c['name']] ?? [], 'exam_name')], $rows('SELECT * FROM courses ORDER BY sort_order')),
-        'exams' => array_map(fn($x) => ['id' => $x['id'], 'name' => $x['name'], 'full' => $x['full_name'], 'stream' => $x['stream_id'], 'level' => $x['level'], 'mode' => $x['mode'], 'applyBy' => $x['apply_by'], 'examDate' => $x['exam_date'], 'result' => $x['result']], $rows('SELECT * FROM exams ORDER BY sort_order')),
+        'exams' => array_map(fn($x) => ['id' => $x['id'], 'name' => $x['name'], 'full' => $x['full_name'], 'stream' => $x['stream_id'], 'level' => $x['level'], 'mode' => $x['mode'], 'applyBy' => $x['apply_by'], 'examDate' => $x['exam_date'], 'result' => $x['result'],
+            'guide' => ['official' => $x['official_url'] ?? '', 'papersUrl' => $x['papers_url'] ?? ''] + array_map(fn($t) => $t === null || $t === '' ? [] : explode("
+", $t), ['eligibility' => $x['eligibility'] ?? null, 'syllabus' => $x['syllabus'] ?? null, 'pattern' => $x['exam_pattern'] ?? null, 'prepare' => $x['how_to_prepare'] ?? null, 'papers' => $x['previous_papers'] ?? null])], $rows('SELECT * FROM exams ORDER BY sort_order')),
         'cities' => array_map(fn($c) => ['name' => $c['name'], 'img' => $c['image']], $rows('SELECT * FROM cities ORDER BY sort_order')),
         'partners' => $partners,
         'news' => array_map(fn($n) => ['title' => $n['title'], 'tag' => $n['tag'], 'date' => $n['date_label'], 'college' => $n['university_id']], $rows('SELECT * FROM news ORDER BY sort_order, id')),
@@ -124,6 +126,16 @@ function course_fee(array $college, string $course): ?int {
 }
 function years_label($y): string { return $y === null ? 'Ask counsellor' : ($y + 0) . ' year' . ($y == 1 ? '' : 's'); }
 function colleges_offering(string $course): array { return array_values(array_filter(site()['colleges'], fn($c) => (bool) array_filter($c['courses'], fn($x) => $x['course'] === $course))); }
+
+/* Sections of an exam guide page (exam.php#id) and of the Exams menu */
+function exam_sections(): array {
+    return ['eligibility' => 'Eligibility', 'syllabus' => 'Syllabus', 'pattern' => 'Exam Pattern', 'prepare' => 'How to Prepare', 'papers' => 'Previous Year Question Paper'];
+}
+/* Streams that have at least one exam, in site order */
+function exam_streams(): array {
+    $ex = site()['exams'];
+    return array_values(array_filter(site()['streams'], fn($s) => (bool) array_filter($ex, fn($x) => $x['stream'] === $s['id'])));
+}
 
 /* ---------- Academics: disciplines (same groups as the LPU Academics menu) ----------
    Every programme of every university is placed in one discipline by its name. */

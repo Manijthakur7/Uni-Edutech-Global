@@ -58,6 +58,13 @@ CREATE TABLE `exams` (
   `apply_by` VARCHAR(40) NOT NULL,
   `exam_date` VARCHAR(40) NOT NULL,
   `result` VARCHAR(40) NOT NULL,
+  `official_url` VARCHAR(255) NULL,
+  `papers_url` VARCHAR(255) NULL,
+  `eligibility` TEXT NULL,
+  `syllabus` TEXT NULL,
+  `exam_pattern` TEXT NULL,
+  `how_to_prepare` TEXT NULL,
+  `previous_papers` TEXT NULL,
   `sort_order` INT NOT NULL DEFAULT 0,
   FOREIGN KEY (`stream_id`) REFERENCES `streams` (`id`)
 )$END
@@ -208,7 +215,12 @@ $b = $d['brand'];
 $out .= $ins('settings', ['setting_key', 'setting_value'], [['brand_name', $b['name']], ['tagline', $b['tagline']], ['phone', $b['phone']], ['email', $b['email']], ['address', $b['address']], ['admission_session', $d['admissionSession']]]);
 $out .= $ins('streams', ['id', 'name', 'icon', 'sort_order'], array_map(fn($s, $i) => [$s['id'], $s['name'], $s['icon'], $i + 1], $d['streams'], array_keys($d['streams'])));
 $out .= $ins('courses', ['name', 'full_name', 'stream_id', 'level', 'years', 'sort_order'], array_map(fn($c, $i) => [$c['name'], $c['full'], $c['stream'], $c['level'], $c['years'], $i + 1], $d['courses'], array_keys($d['courses'])));
-$out .= $ins('exams', ['id', 'name', 'full_name', 'stream_id', 'level', 'mode', 'apply_by', 'exam_date', 'result', 'sort_order'], array_map(fn($x, $i) => [$x['id'], $x['name'], $x['full'], $x['stream'], $x['level'], $x['mode'], $x['applyBy'], $x['examDate'], $x['result'], $i + 1], $d['exams'], array_keys($d['exams'])));
+// Exam guide lists are stored one point per line
+$gl = fn(array $x, string $k) => isset($x['guide'][$k]) ? implode("
+", $x['guide'][$k]) : null;
+$out .= $ins('exams', ['id', 'name', 'full_name', 'stream_id', 'level', 'mode', 'apply_by', 'exam_date', 'result', 'official_url', 'papers_url', 'eligibility', 'syllabus', 'exam_pattern', 'how_to_prepare', 'previous_papers', 'sort_order'],
+    array_map(fn($x, $i) => [$x['id'], $x['name'], $x['full'], $x['stream'], $x['level'], $x['mode'], $x['applyBy'], $x['examDate'], $x['result'], $x['guide']['official'] ?? null, $x['guide']['papersUrl'] ?? null,
+        $gl($x, 'eligibility'), $gl($x, 'syllabus'), $gl($x, 'pattern'), $gl($x, 'prepare'), $gl($x, 'papers'), $i + 1], $d['exams'], array_keys($d['exams'])));
 $ce = []; foreach ($d['courses'] as $c) foreach ($c['exams'] as $i => $x) $ce[] = [$c['name'], $x, $i + 1];
 $out .= $ins('course_exams', ['course_name', 'exam_name', 'sort_order'], $ce);
 $out .= $ins('cities', ['name', 'image', 'sort_order'], array_map(fn($c, $i) => [$c['name'], $c['img'], $i + 1], $d['cities'], array_keys($d['cities'])));
