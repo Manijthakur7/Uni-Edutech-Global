@@ -31,7 +31,7 @@ $highLabel = $pl['highLabel'] ?? 'Highest package';
   <div class="container c-layout">
     <div>
       <section class="card c-sec" id="info"><h2><?= e($c['name']) ?> — Highlights</h2>
-        <div class="partner-banner"><b>Admission Session <?= e($c['session']) ?></b> · Apply through our counsellors · <a href="<?= e($c['website']) ?>" target="_blank" rel="noopener">Official website ↗</a></div>
+        <div class="partner-banner"><b>Admission Session <?= e($c['session']) ?></b></div>
         <p><?= e($c['about']) ?></p>
         <div class="kv">
           <div><span>Established</span><b><?= e($c['estd']) ?></b></div><div><span>Institution type</span><b><?= e($c['type']) ?></b></div><div><span>Approvals</span><b><?= e(implode(', ', $c['approvals'])) ?></b></div>

@@ -602,8 +602,6 @@ return [
       'placementSource' => 'https://www.lpu.in/placements.php',
       'facts' => [
         ['Total programmes at the university', '150+ across 40+ disciplines'],
-        ['Recruiters', '2,225+'],
-        ['Avg. of top 25% placed', '₹10.23 LPA'],
         ['Campus address', 'Jalandhar-Delhi G.T. Road, Phagwara, Punjab 144411']
       ],
       'admissionNote' => 'LPUNEST (LPU National Entrance and Scholarship Test) decides eligibility and scholarship for most programmes; it can be taken online from home or at a test centre. JEE Main and CUET scores are also accepted for some programmes. A typical B.Tech requirement is 60% in 10+2 with Physics, Mathematics and English. Scholarships of 30% to 50% of the programme fee are given on LPUNEST score, and on 10+2 marks (75% and above); 7 out of 10 students get a scholarship. A seat can be reserved provisionally with ₹10,000, adjusted against the semester fee.',
@@ -892,7 +890,6 @@ return [
         ['NIRF 2025 Pharmacy', '#44 in India'],
         ['Total programmes at the university', '150+'],
         ['Research', '1,900+ patents filed; 250+ international collaborations'],
-        ['Recruiters', '900+'],
         ['Campus address', 'Solan-Oachghat-Kumarhatti Highway, Bajhol, Himachal Pradesh 173229']
       ],
       'admissionNote' => 'Admission is on merit or on entrance scores (SAT India, JEE Main, CUET, NEET, CAT, MAT); Shoolini also runs its own SU-SAT test for select courses. Apply online and pay the application fee; there are three admission rounds a year, and a firm offer is possible on NEET, JEE, CLAT or SAT scores before board results. Enrolment is confirmed by paying the first-semester fee. About 500 merit, need or merit-cum-need scholarships (10% to 100% tuition waiver) are given each year.',
