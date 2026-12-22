@@ -22,7 +22,7 @@ $highLabel = $pl['highLabel'] ?? 'Highest package';
       <div class="c-head"><?= logo($c, 'lg') ?><div><h1><?= e($c['name']) ?></h1>
         <div class="c-meta"><span>📍 <?= place($c) ?></span><span>🏛 <?= e($c['type']) ?></span><span>📅 Estd. <?= e($c['estd']) ?></span><span>✔ <?= e(implode(', ', $c['approvals'])) ?></span><?= stars($c['rating']) ?></div></div></div>
       <?php if ($c['photoCredit']): ?><a class="photo-credit" href="<?= e($c['photoCredit'][1]) ?>" target="_blank" rel="noopener">📷 <?= e($c['photoCredit'][0]) ?></a><?php endif; ?>
-      <div class="c-cta"><button class="btn btn-accent" data-enquire="apply" data-college="<?= e($c['id']) ?>">Apply Now</button><button class="btn btn-light" data-enquire="brochure" data-college="<?= e($c['id']) ?>">↓ Download Brochure</button><button class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" data-compare="<?= e($c['id']) ?>">+ Add to Compare</button></div>
+      <div class="c-cta"><button class="btn btn-accent" data-enquire="apply" data-college="<?= e($c['id']) ?>">Apply Now</button><button class="btn btn-light" data-enquire="brochure" data-college="<?= e($c['id']) ?>">↓ Download Brochure</button></div>
     </div>
   </section>
   <nav class="c-tabs" aria-label="University sections"><div class="container">
@@ -77,7 +77,7 @@ $highLabel = $pl['highLabel'] ?? 'Highest package';
           <?php foreach ($similar as $s): ?>
           <div class="card prog-card"><div class="cc-title"><?= logo($s) ?><div><h3 style="font-size:1rem;margin:0"><a href="/college.php?id=<?= e($s['id']) ?>"><?= e($s['name']) ?></a></h3><div class="muted small"><?= e($s['city']) ?> · <?= stars($s['rating']) ?></div></div></div>
             <div class="prog-stats"><div><b><?= fee($s['minFee']) ?>+</b>Fees / yr</div><div><b><?= lpa($s['placement']['avg']) ?></b><?= e($s['placement']['avgShort'] ?? 'Avg. package') ?></div><div><b>Partner</b><?= e($s['session']) ?></div></div>
-            <div class="prog-links"><a class="link" href="/college.php?id=<?= e($s['id']) ?>">View details</a><a class="link" href="/compare.php?ids=<?= e($c['id'] . ',' . $s['id']) ?>">Compare</a><a class="link" href="#" data-enquire="apply" data-college="<?= e($s['id']) ?>">Apply</a></div></div>
+            <div class="prog-links"><a class="link" href="/college.php?id=<?= e($s['id']) ?>">View details</a><a class="link" href="#" data-enquire="apply" data-college="<?= e($s['id']) ?>">Apply</a></div></div>
           <?php endforeach; ?>
         </div></section>
     </div>

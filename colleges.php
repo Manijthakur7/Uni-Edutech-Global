@@ -128,7 +128,7 @@ $heading = $S['q'] !== '' ? 'Results for “' . $S['q'] . '”' : "$what Univers
             <div class="meta"><span>📍 <?= place($c) ?></span><span><?= e($c['type']) ?></span><span>Estd. <?= e($c['estd']) ?></span><?= stars($c['rating']) ?></div><?= partner_tag($c) ?></div></div>
           <div class="cc-stats"><div><span><?= e($fc['course']) ?> fees (1st yr)</span><b><?= $fc['fee'] === null ? 'Ask counsellor' : fee($fc['fee']) ?></b></div><div><span><?= e($c['placement']['avgShort'] ?? 'Avg. package') ?></span><b><?= lpa($c['placement']['avg']) ?></b></div><div><span>Highest package</span><b><?= lpa($c['placement']['high']) ?></b></div><div><span>Approvals</span><b><?= e(implode(', ', array_slice($c['approvals'], 0, 2))) ?></b></div></div>
           <div class="cc-courses"><?php foreach (array_slice(array_values(array_unique(array_column($c['courses'], 'course'))), 0, 6) as $cn): ?><span class="badge<?= in_array($cn, $S['course'], true) ? ' blue' : '' ?>"><?= e($cn) ?></span><?php endforeach; ?><?= $c['exams'] ? '<span class="badge orange">Exams: ' . e(implode(', ', array_slice($c['exams'], 0, 3))) . '</span>' : '' ?></div>
-          <div class="cc-foot"><button class="btn btn-ghost btn-sm" data-compare="<?= e($c['id']) ?>">+ Add to Compare</button>
+          <div class="cc-foot">
             <div class="btns"><button class="btn btn-outline btn-sm" data-enquire="brochure" data-college="<?= e($c['id']) ?>">↓ Brochure</button><button class="btn btn-accent btn-sm" data-enquire="apply" data-college="<?= e($c['id']) ?>" data-course="<?= e($fc['course']) ?>">Apply Now</button></div></div>
         </div></article>
       <?php endforeach; ?>

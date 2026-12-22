@@ -146,7 +146,8 @@
     if (e.target.closest('[data-cmp-clear]')) cmp.set([]);
     const d = e.target.closest('.cmp-actions a.disabled'); if (d) { e.preventDefault(); toast('Add at least 2 universities to compare.'); }
   });
-  drawTray(); syncCompare();
+  // The compare bar only appears when a page has 'Add to Compare' buttons
+  if ($('[data-compare]')) { drawTray(); syncCompare(); }
   // Compare page: picking a university reloads the page with it added
   $$('[data-compare-add]').forEach(s => s.addEventListener('change', () => {
     if (!s.value) return; const ids = (s.dataset.ids ? s.dataset.ids.split(',') : []).concat(s.value);
