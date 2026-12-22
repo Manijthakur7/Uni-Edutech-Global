@@ -65,7 +65,7 @@ function public_uni(array $c): array {
         'photoCredit' => $c['photoCredit'] ? ['text' => $c['photoCredit'][0], 'url' => $c['photoCredit'][1]] : null,
         'session' => $c['session'], 'online' => $c['city'] === 'Online', 'streams' => $c['streams'], 'exams' => $c['exams'],
         'feesFrom' => $c['minFee'], 'feeNote' => $c['feeNote'] ?? null, 'feeSource' => $c['feeSource'] ?? null,
-        'courses' => array_map(fn($x) => ['course' => $x['course'], 'programme' => $x['programme'], 'level' => $x['level'], 'stream' => $x['stream'], 'years' => $x['years'], 'firstYearFee' => $x['fee']], $c['courses']),
+        'courses' => array_map(fn($x) => ['course' => $x['course'], 'programme' => $x['programme'], 'level' => $x['level'], 'stream' => $x['stream'], 'discipline' => $x['discipline'], 'years' => $x['years'], 'firstYearFee' => $x['fee']], $c['courses']),
         'placement' => ['average' => $p['avg'], 'averageLabel' => $p['avgLabel'] ?? 'Average package', 'highest' => $p['high'], 'highestLabel' => $p['highLabel'] ?? 'Highest package',
             'unit' => 'LPA', 'percentPlaced' => $p['pct'], 'note' => $c['placementNote'], 'source' => $c['placementSource']],
         'facts' => (object) array_combine(array_column($c['facts'], 0), array_column($c['facts'], 1)),
@@ -147,6 +147,9 @@ function handle_api(string $path, Store $store): void {
                     'universities' => array_map(fn($u) => ['id' => $u['id'], 'name' => $u['name'], 'firstYearFee' => course_fee($u, $c['name'])], $offered)];
             }
             ok($out); return;
+        }
+        if ($method === 'GET' && $path === '/api/disciplines') {
+            ok(array_map(fn($dd) => ['id' => $dd[0], 'name' => $dd[1], 'programmes' => array_map(fn($r) => ['university' => $r[0]['id'], 'programme' => $r[1]['programme'], 'level' => $r[1]['level'], 'years' => $r[1]['years'], 'firstYearFee' => $r[1]['fee']], discipline_programmes($dd[0]))], disciplines())); return;
         }
         if ($method === 'GET' && $path === '/api/exams') { ok($EP['exams']); return; }
         if ($method === 'GET' && $path === '/api/news') { ok($EP['news']); return; }

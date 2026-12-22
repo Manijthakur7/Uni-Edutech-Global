@@ -11,7 +11,7 @@ require_once __DIR__ . '/storage.php';
 require_once __DIR__ . '/api.php';
 
 // These address parameters must be plain text. "?id[]=x" style arrays are dropped.
-foreach (['id', 'ids', 'q', 'sort', 'partner', 'format'] as $k) {
+foreach (['id', 'ids', 'q', 'sort', 'partner', 'format', 'd', 'level'] as $k) {
     if (isset($_GET[$k]) && !is_string($_GET[$k])) unset($_GET[$k]);
 }
 

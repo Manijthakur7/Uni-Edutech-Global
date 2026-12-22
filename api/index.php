@@ -19,7 +19,7 @@ if (preg_match('#^/(index|colleges|college|compare|exams|leads)\.html$#', $path,
 
 // Page files in the main folder
 $pages = ['/' => 'index.php', '/index.php' => 'index.php', '/colleges.php' => 'colleges.php', '/college.php' => 'college.php',
-    '/compare.php' => 'compare.php', '/exams.php' => 'exams.php', '/leads.php' => 'leads.php'];
+    '/compare.php' => 'compare.php', '/academics.php' => 'academics.php', '/exams.php' => 'exams.php', '/leads.php' => 'leads.php'];
 if (isset($pages[$path])) { require UE_ROOT . '/' . $pages[$path]; return; }
 
 not_found();

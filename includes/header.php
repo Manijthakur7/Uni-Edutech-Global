@@ -47,6 +47,24 @@ $on = fn(string $page) => $active === $page ? ' class="active"' : '';
           <div class="mega-col mega-promo"><h5>Not sure where to apply?</h5><p>Talk to an expert counsellor — free, one-on-one guidance.</p><button class="btn btn-accent btn-sm" data-enquire="counselling">Get Free Counselling</button></div>
         </div>
       </div>
+      <div class="nav-item has-mega"><a href="/academics.php"<?= $on('academics') ?>>Academics <i>▾</i></a>
+        <div class="mega mega-acad">
+          <div class="mega-col"><h5>Academics @ <?= e($EP['brand']['name']) ?></h5>
+            <a href="/academics.php">All disciplines</a>
+            <a href="/academics.php?level=UG">Programmes after 12th</a>
+            <a href="/academics.php?level=PG">Programmes after graduation</a>
+            <a href="/colleges.php">All universities</a>
+            <a href="/compare.php">Compare universities</a>
+            <a href="/exams.php">Entrance exams</a>
+            <a href="#" data-enquire="counselling">Free counselling</a>
+          </div>
+          <?php foreach ([1, 2] as $col): ?>
+          <div class="mega-col"><h5><?= $col === 1 ? 'Disciplines' : '&nbsp;' ?></h5>
+            <?php foreach (disciplines() as [$did, $dname, $dcol]): if ($dcol !== $col) continue; ?><a href="/academics.php?<?= q(['d' => $did]) ?>"><?= e($dname) ?></a><?php endforeach; ?>
+          </div>
+          <?php endforeach; ?>
+        </div>
+      </div>
       <div class="nav-item has-mega"><a href="/exams.php"<?= $on('exams') ?>>Exams <i>▾</i></a>
         <div class="mega mega-sm"><div class="mega-col cols-2">
           <?php foreach ($EP['exams'] as $ex): ?><a href="/exams.php#<?= e($ex['id']) ?>"><?= e($ex['name']) ?></a><?php endforeach; ?>

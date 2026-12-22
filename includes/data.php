@@ -68,7 +68,7 @@ return [
     ['name' => 'M.Com', 'full' => 'Master of Commerce', 'stream' => 'commerce', 'level' => 'PG', 'years' => 2, 'exams' => []],
     ['name' => 'B.Sc', 'full' => 'Bachelor of Science', 'stream' => 'science', 'level' => 'UG', 'years' => 3, 'exams' => ['CUET UG']],
     ['name' => 'M.Sc', 'full' => 'Master of Science', 'stream' => 'science', 'level' => 'PG', 'years' => 2, 'exams' => []],
-    ['name' => 'LLB', 'full' => 'Bachelor of Laws', 'stream' => 'law', 'level' => 'UG', 'years' => 3, 'exams' => []],
+    ['name' => 'LLB', 'full' => 'Bachelor of Laws', 'stream' => 'law', 'level' => 'PG', 'years' => 3, 'exams' => []],
     ['name' => 'BA LLB', 'full' => 'BA LLB (Integrated)', 'stream' => 'law', 'level' => 'UG', 'years' => 5, 'exams' => ['CLAT']],
     ['name' => 'LLM', 'full' => 'Master of Laws', 'stream' => 'law', 'level' => 'PG', 'years' => 1, 'exams' => ['CLAT']],
     ['name' => 'B.Des', 'full' => 'Bachelor of Design', 'stream' => 'design', 'level' => 'UG', 'years' => 4, 'exams' => ['NID DAT']],

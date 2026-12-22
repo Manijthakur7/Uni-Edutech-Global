@@ -1,5 +1,5 @@
 -- Uni Edutech admission website: database (MySQL 5.7+ / MariaDB 10.3+)
--- Generated 2026-12-22 07:12 UTC from includes/data.php. Import into an empty database.
+-- Generated 2026-12-22 07:33 UTC from includes/data.php. Import into an empty database.
 -- University facts and fees come from each university's official website; confirm fees before quoting them.
 
 SET NAMES utf8mb4;
@@ -228,7 +228,7 @@ INSERT INTO `courses` (`name`, `full_name`, `stream_id`, `level`, `years`, `sort
   ('M.Com', 'Master of Commerce', 'commerce', 'PG', 2, 11),
   ('B.Sc', 'Bachelor of Science', 'science', 'UG', 3, 12),
   ('M.Sc', 'Master of Science', 'science', 'PG', 2, 13),
-  ('LLB', 'Bachelor of Laws', 'law', 'UG', 3, 14),
+  ('LLB', 'Bachelor of Laws', 'law', 'PG', 3, 14),
   ('BA LLB', 'BA LLB (Integrated)', 'law', 'UG', 5, 15),
   ('LLM', 'Master of Laws', 'law', 'PG', 1, 16),
   ('B.Des', 'Bachelor of Design', 'design', 'UG', 4, 17),

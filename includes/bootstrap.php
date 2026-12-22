@@ -87,7 +87,7 @@ function site(): array {
             [$course, $fee] = $t;
             $m = $courseMeta[$course] ?? [];
             $courses[] = ['course' => $course, 'programme' => $t[2] ?? $course, 'fee' => $fee === null ? null : (int) $fee, 'seats' => null, 'stream' => $m['stream'] ?? '', 'level' => $m['level'] ?? '',
-                'years' => array_key_exists(3, $t) ? $t[3] : ($m['years'] ?? null), 'exams' => $p['exams']];
+                'years' => array_key_exists(3, $t) ? $t[3] : ($m['years'] ?? null), 'exams' => $p['exams'], 'discipline' => discipline_of($t[2] ?? $course, $course)];
         }
         $streams = array_values(array_unique(array_column($courses, 'stream')));
         $where = !empty($p['online']) ? ', offering online degree programmes to students across India' : " in {$p['city']}, {$p['state']}";
@@ -124,6 +124,78 @@ function course_fee(array $college, string $course): ?int {
 }
 function years_label($y): string { return $y === null ? 'Ask counsellor' : ($y + 0) . ' year' . ($y == 1 ? '' : 's'); }
 function colleges_offering(string $course): array { return array_values(array_filter(site()['colleges'], fn($c) => (bool) array_filter($c['courses'], fn($x) => $x['course'] === $course))); }
+
+/* ---------- Academics: disciplines (same groups as the LPU Academics menu) ----------
+   Every programme of every university is placed in one discipline by its name. */
+function disciplines(): array {
+    return [   // [id, name, menu column]
+        ['cse', 'Computer Science & Engineering', 1], ['agriculture', 'Agriculture', 1], ['computer-applications', 'Computer Applications', 1],
+        ['electronics-electrical', 'Electronics & Electrical Engineering', 1], ['mechanical', 'Mechanical Engineering', 1],
+        ['bio', 'Bioengineering & Biosciences', 1], ['chemical-physical', 'Chemical Engineering & Physical Sciences', 1], ['civil', 'Civil Engineering', 1],
+        ['interior-product-design', 'Interior & Furniture Design, Product & Industrial & UI/UX Design', 1], ['fashion', 'Fashion Design', 1],
+        ['multimedia', 'Multimedia & Animation, Gaming & Graphics', 1], ['film-tv', 'Film & Television', 1], ['architecture', 'Architecture Design', 1],
+        ['planning', 'Planning', 1],
+        ['business', 'Business/Management', 2], ['commerce-economics', 'Commerce & Economics', 2], ['hotel-tourism', 'Hotel Management & Tourism', 2],
+        ['law', 'Law', 2], ['physiotherapy', 'Physiotherapy and Healthcare Sciences', 2], ['allied-health', 'Allied and Healthcare Sciences', 2],
+        ['pharma', 'Pharmaceutical Sciences', 2], ['social-sciences', 'Social Sciences & Languages', 2], ['theatre-music', 'Theatre & Music', 2],
+        ['fine-arts', 'Fine Arts', 2], ['journalism', 'Journalism & Mass Communication', 2], ['polytechnic', 'Polytechnic', 2],
+        ['education', 'Education', 2], ['physical-education', 'Physical Education', 2],
+    ];
+}
+/* Discipline id for a programme name, or null. The first matching rule wins, so the order matters. */
+function discipline_of(string $programme, string $course = ''): ?string {
+    static $rules = [
+        [null, '/^ph\.?\s?d\.?\s*\(doctor of philosophy\)$/'],
+        ['law', '/\bll\.?\s?[bm]\b|\bllb\b|\bllm\b/'],
+        ['pharma', '/pharm/'],
+        ['physiotherapy', '/physiotherap|\bb\.\s?pt\b|\bm\.\s?pt\b|occupational therap|nutrition|dietetic/'],
+        ['allied-health', '/optometr|radiolog|cardiovascular|anaesthesia|radiation therapy|medical laborator|\bdmlt\b|embryolog|ai in healthcare/'],
+        ['physical-education', '/physical education|\bp\.\s?ed\b|\bbpes\b/'],
+        ['education', '/\bb\.\s?ed\b|\(education\)|library|\bitep\b/'],
+        ['hotel-tourism', '/hotel|touris|hospitality|culinary|airline|bhmct|aviation/'],
+        ['planning', '/planning/'],
+        ['architecture', '/architecture/'],
+        ['business', '/^(bba|mba|integrated bba)\b|^bba\s*\+/'],
+        ['film-tv', '/film|television|tv production|web series/'],
+        ['journalism', '/journalism|mass comm/'],
+        ['theatre-music', '/theatre|music|performing arts|\bbpa\b|\bmpa\b/'],
+        ['fine-arts', '/fine arts|\bbfa\b|\bmfa\b/'],
+        ['fashion', '/fashion|textile/'],
+        ['multimedia', '/animation|vfx|gaming|game design|graphics|communication design/'],
+        ['interior-product-design', '/^[bm]\.?\s?des|interior|furniture|ui\/ux|industrial design|product design|product and industrial/'],
+        ['agriculture', '/agricultur|horticultur/'],
+        ['commerce-economics', '/^[bm]\.?\s?com\b|economics/'],
+        ['computer-applications', '/^(bca|mca)\b|information technology|\(it\)|digital forensics|^[bm]\.?\s?sc\.?\s?\((artificial|data science|computer science)/'],
+        ['bio', '/biotech|microbio|biomedical|genetics|food|zoology|forensic science/'],
+        ['chemical-physical', '/chemical|chemistry|physics|mathematics|statistics|material science|^b\.?\s?sc\.?$|^m\.?\s?sc\.?$/'],
+        ['cse', '/\bcse\b|computer science/'],
+        ['civil', '/civil|structural|construction/'],
+        ['electronics-electrical', '/electronic|electrical|\bece\b|\bee\b|vlsi|semiconductor/'],
+        ['mechanical', '/mechanic|mechatronic|automobile|aerospace|robotics|\bme\b|manufacturing/'],
+        ['cse', '/b\.?\s?tech|m\.?\s?tech|artificial intelligence|\bai\b|cyber|data science|software/'],
+        ['business', '/business|management|^pg diploma/'],
+        ['polytechnic', '/^diploma \(engg/'],
+        ['social-sciences', '/^[bm]\.?\s?a\b|^(ba|ma)$|bachelor of arts|social|psycholog|sociolog|history|political|geograph|english|punjabi|hindi|public policy|liberal arts|philosoph|master\'s/'],
+    ];
+    $n = mb_strtolower(trim($programme));
+    foreach ($rules as [$id, $re]) if (preg_match($re, $n)) return $id;
+    return null;
+}
+function discipline_info(?string $id): ?array {
+    foreach (disciplines() as [$did, $name, $col]) if ($did === $id) return ['id' => $did, 'name' => $name, 'col' => $col];
+    return null;
+}
+/* All programmes in a discipline, as [college, programme] pairs, universities in site order. */
+function discipline_programmes(string $id): array {
+    $out = [];
+    foreach (site()['colleges'] as $c) foreach ($c['courses'] as $x) if ($x['discipline'] === $id) $out[] = [$c, $x];
+    return $out;
+}
+function discipline_counts(): array {
+    $n = [];
+    foreach (site()['colleges'] as $c) foreach ($c['courses'] as $x) if ($x['discipline']) $n[$x['discipline']] = ($n[$x['discipline']] ?? 0) + 1;
+    return $n;
+}
 
 /* ---------- Formatting helpers (HTML-safe) ---------- */
 function e($v): string { return htmlspecialchars((string) ($v ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
