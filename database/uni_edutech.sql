@@ -1,5 +1,5 @@
 -- Uni Edutech admission website: database (MySQL 5.7+ / MariaDB 10.3+)
--- Generated 2026-12-22 10:27 UTC from includes/data.php. Import into an empty database.
+-- Generated 2026-12-22 10:40 UTC from includes/data.php. Import into an empty database.
 -- University facts and fees come from each university's official website; confirm fees before quoting them.
 
 SET NAMES utf8mb4;
@@ -901,11 +901,9 @@ INSERT INTO `university_courses` (`university_id`, `course_name`, `programme_nam
 INSERT INTO `university_facts` (`university_id`, `label`, `value`, `sort_order`) VALUES
   ('lpu', 'Total programmes at the university', '150+ across 40+ disciplines', 1),
   ('lpu', 'Campus address', 'Jalandhar-Delhi G.T. Road, Phagwara, Punjab 144411', 2),
-  ('shoolini', 'THE World University Rankings 2027', 'No.3 in India (451-500 globally)', 1),
-  ('shoolini', 'NIRF 2025 Pharmacy', '#44 in India', 2),
-  ('shoolini', 'Total programmes at the university', '150+', 3),
-  ('shoolini', 'Research', '1,900+ patents filed; 250+ international collaborations', 4),
-  ('shoolini', 'Campus address', 'Solan-Oachghat-Kumarhatti Highway, Bajhol, Himachal Pradesh 173229', 5);
+  ('shoolini', 'NIRF 2025 Pharmacy', '#44 in India', 1),
+  ('shoolini', 'Total programmes at the university', '150+', 2),
+  ('shoolini', 'Campus address', 'Solan-Oachghat-Kumarhatti Highway, Bajhol, Himachal Pradesh 173229', 3);
 
 INSERT INTO `news` (`title`, `tag`, `date_label`, `university_id`, `sort_order`) VALUES
   ('Admission Session 2027-28: apply to Lovely Professional University (LPU) through Uni Edutech counsellors', 'Admission 2027-28', '10 Oct 2026', 'lpu', 1),

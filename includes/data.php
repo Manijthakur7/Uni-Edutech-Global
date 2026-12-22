@@ -886,10 +886,8 @@ return [
       'placementNote' => 'From shooliniuniversity.com: 900+ unique recruiters and 5000+ placements across all disciplines (recruiters include Airtel, HDFC Bank, Kotak Bank, Nestle, Genpact, Decathlon, Jio and Zomato). The highest recorded package is ₹42 LPA (B.Tech CSE, at Algo8), as stated on the university’s B.Tech CSE pages. From Shoolini’s official NIRF 2026 data (2024-25 graduates): 4-year UG median ₹4.5 LPA with 191 of 356 placed (54%); 2-year PG median ₹4.8 LPA with 290 of 441 placed; 3-year UG median ₹3.5 LPA. Many other graduates went for higher studies.',
       'placementSource' => 'https://shooliniuniversity.com/nirf',
       'facts' => [
-        ['THE World University Rankings 2027', 'No.3 in India (451-500 globally)'],
         ['NIRF 2025 Pharmacy', '#44 in India'],
         ['Total programmes at the university', '150+'],
-        ['Research', '1,900+ patents filed; 250+ international collaborations'],
         ['Campus address', 'Solan-Oachghat-Kumarhatti Highway, Bajhol, Himachal Pradesh 173229']
       ],
       'admissionNote' => 'Admission is on merit or on entrance scores (SAT India, JEE Main, CUET, NEET, CAT, MAT); Shoolini also runs its own SU-SAT test for select courses. Apply online and pay the application fee; there are three admission rounds a year, and a firm offer is possible on NEET, JEE, CLAT or SAT scores before board results. Enrolment is confirmed by paying the first-semester fee. About 500 merit, need or merit-cum-need scholarships (10% to 100% tuition waiver) are given each year.',
