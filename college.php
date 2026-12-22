@@ -35,7 +35,6 @@ $highLabel = $pl['highLabel'] ?? 'Highest package';
         <p><?= e($c['about']) ?></p>
         <div class="kv">
           <div><span>Established</span><b><?= e($c['estd']) ?></b></div><div><span>Institution type</span><b><?= e($c['type']) ?></b></div><div><span>Approvals</span><b><?= e(implode(', ', $c['approvals'])) ?></b></div>
-          <div><span>Programmes</span><b><?= count($c['courses']) ?></b></div><div><span>Fees start at</span><b><?= fee($c['minFee']) ?> / yr</b></div><div><span>Rankings</span><b><?= e($c['ranking']) ?></b></div>
           <div><span><?= e($avgLabel) ?></span><b><?= lpa($pl['avg']) ?></b></div><div><span><?= e($highLabel) ?></span><b><?= lpa($pl['high']) ?></b></div><div><span>Exams accepted</span><b><?= e(implode(', ', $c['exams']) ?: 'As per the university admission process') ?></b></div>
           <?php foreach ($c['facts'] as [$k, $v]): ?><div><span><?= e($k) ?></span><b><?= e($v) ?></b></div><?php endforeach; ?>
         </div></section>
