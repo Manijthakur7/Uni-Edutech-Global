@@ -143,7 +143,7 @@ CREATE TABLE `university_courses` (
   FOREIGN KEY (`course_name`) REFERENCES `courses` (`name`)
 )$END
 
--- Extra "highlights" rows on each university page (NAAC grade, recruiters, helpline …)
+-- Extra "highlights" rows on each university page (NAAC grade, recruiters, campus address …)
 CREATE TABLE `university_facts` (
   `id` $AI,
   `university_id` VARCHAR(40) NOT NULL,

@@ -1,5 +1,5 @@
 -- Uni Edutech admission website: database (MySQL 5.7+ / MariaDB 10.3+)
--- Generated 2026-12-22 09:17 UTC from includes/data.php. Import into an empty database.
+-- Generated 2026-12-22 10:23 UTC from includes/data.php. Import into an empty database.
 -- University facts and fees come from each university's official website; confirm fees before quoting them.
 
 SET NAMES utf8mb4;
@@ -142,7 +142,7 @@ CREATE TABLE `university_courses` (
   FOREIGN KEY (`course_name`) REFERENCES `courses` (`name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Extra "highlights" rows on each university page (NAAC grade, recruiters, helpline …)
+-- Extra "highlights" rows on each university page (NAAC grade, recruiters, campus address …)
 CREATE TABLE `university_facts` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   `university_id` VARCHAR(40) NOT NULL,
@@ -906,15 +906,13 @@ INSERT INTO `university_facts` (`university_id`, `label`, `value`, `sort_order`)
   ('lpu', 'Recruiters', '2,225+', 5),
   ('lpu', 'Avg. of top 25% placed', '₹10.23 LPA', 6),
   ('lpu', 'Campus address', 'Jalandhar-Delhi G.T. Road, Phagwara, Punjab 144411', 7),
-  ('lpu', 'LPU helpline', '01824-517000 / 01824-404404', 8),
   ('shoolini', 'NAAC grade', 'A+', 1),
   ('shoolini', 'THE World University Rankings 2027', 'No.3 in India (451-500 globally)', 2),
   ('shoolini', 'NIRF 2025 Pharmacy', '#44 in India', 3),
   ('shoolini', 'Total programmes at the university', '150+', 4),
   ('shoolini', 'Research', '1,900+ patents filed; 250+ international collaborations', 5),
   ('shoolini', 'Recruiters', '900+', 6),
-  ('shoolini', 'Campus address', 'Solan-Oachghat-Kumarhatti Highway, Bajhol, Himachal Pradesh 173229', 7),
-  ('shoolini', 'Admissions helpline', '+91 70180 07000 · admissions@shooliniuniversity.com', 8);
+  ('shoolini', 'Campus address', 'Solan-Oachghat-Kumarhatti Highway, Bajhol, Himachal Pradesh 173229', 7);
 
 INSERT INTO `news` (`title`, `tag`, `date_label`, `university_id`, `sort_order`) VALUES
   ('Admission Session 2027-28: apply to Lovely Professional University (LPU) through Uni Edutech counsellors', 'Admission 2027-28', '10 Oct 2026', 'lpu', 1),
