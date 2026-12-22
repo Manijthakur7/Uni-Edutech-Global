@@ -886,7 +886,6 @@ return [
       'placementNote' => 'From shooliniuniversity.com: 900+ unique recruiters and 5000+ placements across all disciplines (recruiters include Airtel, HDFC Bank, Kotak Bank, Nestle, Genpact, Decathlon, Jio and Zomato). The highest recorded package is ₹42 LPA (B.Tech CSE, at Algo8), as stated on the university’s B.Tech CSE pages. From Shoolini’s official NIRF 2026 data (2024-25 graduates): 4-year UG median ₹4.5 LPA with 191 of 356 placed (54%); 2-year PG median ₹4.8 LPA with 290 of 441 placed; 3-year UG median ₹3.5 LPA. Many other graduates went for higher studies.',
       'placementSource' => 'https://shooliniuniversity.com/nirf',
       'facts' => [
-        ['NIRF 2025 Pharmacy', '#44 in India'],
         ['Total programmes at the university', '150+'],
         ['Campus address', 'Solan-Oachghat-Kumarhatti Highway, Bajhol, Himachal Pradesh 173229']
       ],
