@@ -1,5 +1,5 @@
 -- Uni Edutech admission website: database (MySQL 5.7+ / MariaDB 10.3+)
--- Generated 2026-12-23 04:21 UTC from includes/data.php. Import into an empty database.
+-- Generated 2026-12-23 06:12 UTC from includes/data.php. Import into an empty database.
 -- University facts and fees come from each university's official website; confirm fees before quoting them.
 
 SET NAMES utf8mb4;
@@ -206,7 +206,7 @@ INSERT INTO `settings` (`setting_key`, `setting_value`) VALUES
   ('tagline', 'Find the right university. We''ll handle the rest.'),
   ('phone', '+91 75288 64087'),
   ('email', 'info@uniedutech.com'),
-  ('address', 'Your office address, City, State'),
+  ('address', ''),
   ('admission_session', '2027-28');
 
 INSERT INTO `streams` (`id`, `name`, `icon`, `sort_order`) VALUES

@@ -25,7 +25,7 @@ $clientData = [
 <footer class="site-footer"><div class="container foot-grid">
   <div class="foot-brand"><a href="/" class="brand light" aria-label="<?= e($brand['name']) ?> – home"><img class="brand-crest" src="/images/logo-crest.png" alt="" width="54" height="48"><span class="brand-text"><b>UNI EDUTECH</b></span></a>
     <p><?= e($brand['tagline']) ?> Explore universities, compare courses and fees, and get free admission counselling.</p>
-    <p>📞 <?= e($brand['phone']) ?><br>✉️ <a href="mailto:<?= e($brand['email']) ?>"><?= e($brand['email']) ?></a><br>📍 <?= e($brand['address']) ?></p></div>
+    <p>📞 <?= e($brand['phone']) ?><br>✉️ <a href="mailto:<?= e($brand['email']) ?>"><?= e($brand['email']) ?></a><?php if ($brand['address'] !== ''): ?><br>📍 <?= e($brand['address']) ?><?php endif; ?></p></div>
   <div><h5>Top Universities</h5><?php foreach (array_slice($EP['colleges'], 0, 6) as $fc): ?><a href="/college.php?id=<?= e($fc['id']) ?>"><?= e($fc['name']) ?></a><?php endforeach; ?></div>
   <div><h5>Top Exams</h5><?php foreach (array_slice($EP['exams'], 0, 6) as $x): ?><a href="/exam.php?id=<?= e($x['id']) ?>"><?= e($x['name']) ?></a><?php endforeach; ?></div>
   <div><h5>Explore</h5><?php foreach (array_slice(offered_streams(), 0, 6) as $s): ?><a href="/colleges.php?stream=<?= e($s['id']) ?>"><?= e($s['name']) ?> Universities</a><?php endforeach; ?></div>

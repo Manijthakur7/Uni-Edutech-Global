@@ -11,7 +11,7 @@ return [
     'tagline' => 'Find the right university. We\'ll handle the rest.',
     'phone' => '+91 75288 64087',
     'email' => 'info@uniedutech.com',
-    'address' => 'Your office address, City, State'
+    'address' => ''
   ],
   'admissionSession' => '2027-28',
   'streams' => [
