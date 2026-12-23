@@ -132,9 +132,13 @@ function exam_sections(): array {
     return ['eligibility' => 'Eligibility', 'syllabus' => 'Syllabus', 'pattern' => 'Exam Pattern', 'prepare' => 'How to Prepare', 'papers' => 'Previous Year Question Paper'];
 }
 /* Streams that have at least one exam, in site order */
+/* Exam categories: the streams that have exams. On exam pages the Arts & Humanities group is called "Other Exams". */
+const EXAM_STREAM_NAMES = ['arts' => 'Other Exams'];
+function exam_stream_name(string $id): string { return EXAM_STREAM_NAMES[$id] ?? stream_info($id)['name']; }
 function exam_streams(): array {
     $ex = site()['exams'];
-    return array_values(array_filter(site()['streams'], fn($s) => (bool) array_filter($ex, fn($x) => $x['stream'] === $s['id'])));
+    $list = array_values(array_filter(site()['streams'], fn($s) => (bool) array_filter($ex, fn($x) => $x['stream'] === $s['id'])));
+    return array_map(fn($s) => ['name' => exam_stream_name($s['id'])] + $s, $list);
 }
 
 /* ---------- Academics: disciplines (same groups as the LPU Academics menu) ----------

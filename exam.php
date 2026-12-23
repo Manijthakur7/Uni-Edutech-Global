@@ -20,7 +20,7 @@ $safeUrl = fn(string $u) => preg_match('#^https://#', $u) ? $u : '';
   <div class="container">
     <div class="crumbs"><a href="/">Home</a> › <a href="/exams.php">Exams</a> › <?= e($x['name']) ?></div>
     <h1><?= e($x['name']) ?> 2027</h1>
-    <p><?= e($x['full']) ?> · <?= e($st['name']) ?> · <?= e($x['level']) ?> level · <?= e($x['mode']) ?></p>
+    <p><?= e($x['full']) ?> · <?= e(exam_stream_name($x['stream'])) ?> · <?= e($x['level']) ?> level · <?= e($x['mode']) ?></p>
   </div>
 </section>
 

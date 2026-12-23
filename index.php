@@ -14,7 +14,7 @@ $tabs = function (string $group, array $items, string $active) {
     foreach ($items as $t) $out .= '<button class="tab' . ($t['id'] === $active ? ' active' : '') . '" data-id="' . e($t['id']) . '" role="tab" aria-selected="' . ($t['id'] === $active ? 'true' : 'false') . '">' . e($t['name']) . '</button>';
     return $out . '</div>';
 };
-$examStreams = array_values(array_filter($EP['streams'], fn($s) => (bool) array_filter($EP['exams'], fn($x) => $x['stream'] === $s['id'])));
+$examStreams = exam_streams();
 ?>
 <main>
   <section class="hero">
