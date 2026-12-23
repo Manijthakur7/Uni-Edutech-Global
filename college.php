@@ -44,8 +44,8 @@ $highLabel = $pl['highLabel'] ?? 'Highest package';
         <h4 style="margin-top:14px"><?= $st['icon'] ?> <?= e($st['name']) ?></h4>
         <div class="table-wrap"><table class="dtable"><thead><tr><th>Course</th><th>Duration</th><th>1st Year Fees</th><th>Seats</th><th>Eligibility / Exams</th><th></th></tr></thead><tbody>
           <?php foreach ($c['courses'] as $x): if ($x['stream'] !== $sid) continue; ?>
-          <tr><td><b><?= e($x['programme']) ?></b><div class="muted small"><?= e($x['level']) ?><?= $x['programme'] !== $x['course'] ? ' · ' . e($x['course']) : '' ?></div></td><td><?= e(years_label($x['years'])) ?></td><td><?= $x['fee'] === null ? '<span class="muted">Ask counsellor</span>' : '<b style="color:var(--green)">' . fee($x['fee']) . '</b>' ?></td><td><span class="muted">Ask counsellor</span></td>
-            <td><?= e(implode(', ', $x['exams']) ?: 'As per university norms') ?></td><td><button class="btn btn-accent btn-sm" data-enquire="apply" data-college="<?= e($c['id']) ?>" data-course="<?= e($x['programme']) ?>">Apply</button></td></tr>
+          <tr><td><b><?= e($x['programme']) ?></b><div class="muted small"><?= e($x['level']) ?><?= $x['programme'] !== $x['course'] ? ' · ' . e($x['course']) : '' ?></div></td><td data-label="Duration"><?= e(years_label($x['years'])) ?></td><td data-label="1st year fees"><?= $x['fee'] === null ? '<span class="muted">Ask counsellor</span>' : '<b style="color:var(--green)">' . fee($x['fee']) . '</b>' ?></td><td data-label="Seats"><span class="muted">Ask counsellor</span></td>
+            <td data-label="Eligibility / Exams"><?= e(implode(', ', $x['exams']) ?: 'As per university norms') ?></td><td class="td-act"><button class="btn btn-accent btn-sm" data-enquire="apply" data-college="<?= e($c['id']) ?>" data-course="<?= e($x['programme']) ?>">Apply</button></td></tr>
           <?php endforeach; ?>
         </tbody></table></div>
         <?php endforeach; ?>

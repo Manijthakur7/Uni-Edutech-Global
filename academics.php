@@ -67,9 +67,9 @@ $link = fn(array $p) => '/academics.php?' . q(array_filter($p + ['level' => $lev
       <div class="table-wrap"><table class="dtable"><thead><tr><th>Programme</th><th>Duration</th><th>1st Year Fees</th><th></th></tr></thead><tbody>
         <?php foreach ($list as $x): ?>
         <tr><td><b><?= e($x['programme']) ?></b><div class="muted small"><?= e($x['level'] === 'UG' ? 'After 12th' : ($x['level'] === 'Diploma' ? 'Diploma' : 'After graduation')) ?></div></td>
-          <td><?= e(years_label($x['years'])) ?></td>
-          <td><?= $x['fee'] === null ? '<span class="muted">Ask counsellor</span>' : '<b style="color:var(--green)">' . fee($x['fee']) . '</b>' ?></td>
-          <td><button class="btn btn-accent btn-sm" data-enquire="apply" data-college="<?= e($c['id']) ?>" data-course="<?= e($x['programme']) ?>">Apply</button></td></tr>
+          <td data-label="Duration"><?= e(years_label($x['years'])) ?></td>
+          <td data-label="1st year fees"><?= $x['fee'] === null ? '<span class="muted">Ask counsellor</span>' : '<b style="color:var(--green)">' . fee($x['fee']) . '</b>' ?></td>
+          <td class="td-act"><button class="btn btn-accent btn-sm" data-enquire="apply" data-college="<?= e($c['id']) ?>" data-course="<?= e($x['programme']) ?>">Apply</button></td></tr>
         <?php endforeach; ?>
       </tbody></table></div>
     </section>

@@ -36,7 +36,7 @@ $examStreams = array_values(array_filter($EP['streams'], fn($s) => (bool) array_
           <?php foreach (array_slice($accepting, 0, 5) as $c): ?><a class="chip" href="/college.php?id=<?= e($c['id']) ?>"><?= logo($c, 'xs') ?> <?= e($c['name']) ?></a><?php endforeach; ?>
           <?php if (!$accepting): ?><span class="muted small">None listed yet</span><?php endif; ?>
         </div></div>
-      <div class="prog-links"><a class="link" href="/exam.php?id=<?= e($x['id']) ?>">Full exam guide →</a><a class="link" href="/colleges.php?<?= q(['exam' => $x['name']]) ?>">All <?= count($accepting) ?> universities →</a><a class="link" href="#" data-enquire="counselling" data-course="<?= e($forCourses[0] ?? '') ?>">Get exam guidance</a></div>
+      <div class="prog-links"><a class="link" href="/exam.php?id=<?= e($x['id']) ?>">Full exam guide →</a><?php if ($accepting): ?><a class="link" href="/colleges.php?<?= q(['exam' => $x['name']]) ?>">All <?= count($accepting) ?> universit<?= count($accepting) === 1 ? 'y' : 'ies' ?> →</a><?php endif; ?><a class="link" href="#" data-enquire="counselling" data-course="<?= e($forCourses[0] ?? '') ?>">Get exam guidance</a></div>
     </article>
     <?php endforeach; ?>
   </div>

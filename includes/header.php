@@ -30,7 +30,7 @@ $on = fn(string $page) => $active === $page ? ' class="active"' : '';
     </form>
     <div class="hdr-actions">
       
-      <a class="btn btn-light btn-sm hdr-cta hdr-call" href="<?= e(tel($brand['phone'])) ?>"><span aria-hidden="true">📞</span> <?= e($brand['phone']) ?></a>
+      <a class="btn btn-light btn-sm hdr-cta hdr-call" aria-label="Call <?= e($brand['phone']) ?>" href="<?= e(tel($brand['phone'])) ?>"><span aria-hidden="true">📞</span> <span class="hdr-num"><?= e($brand['phone']) ?></span></a>
       <button class="btn btn-accent btn-sm hdr-cta" data-enquire="counselling">Talk to an Expert</button>
     </div>
   </div>

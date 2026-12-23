@@ -547,3 +547,39 @@ body:has(.cmp-tray.show) .float-help { bottom: 86px; }
 .modal-form .star-input { margin: 4px 0 12px; }
 .modal-form .stars-pick label { font-size: 1.7rem; }
 .modal-form .invalid, .modal-form .star-input.invalid .stars-pick { border-color: #d92d20 !important; }
+
+/* ---------- Phone fixes ---------- */
+.container.section { padding-left: 16px; padding-right: 16px; }   /* .section must not remove the side margins */
+.prog-links { flex-wrap: wrap; gap: 6px 14px; }
+@media (max-width: 640px) {
+  .hdr-top { gap: 10px; }
+  .hdr-actions .hdr-call { padding: .5rem .65rem; }
+  .hdr-call .hdr-num { display: none; }
+  .brand { min-width: 0; }
+  .hero h1 { font-size: 1.8rem; }
+  .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 12px; margin-top: 28px; }
+  .hero-stats b { font-size: 1.45rem; }
+  .prog-links { justify-content: flex-start; }
+  .c-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .c-cta .btn { flex: 1 1 140px; }
+  .c-sec { padding: 18px 16px; }
+  /* Tables become cards: one card per row, each cell labelled */
+  .table-wrap .dtable, .table-wrap .rank-table { min-width: 0; }
+  .dtable thead, .rank-table thead { display: none; }
+  .dtable, .dtable tbody, .dtable tr, .dtable td, .rank-table, .rank-table tbody, .rank-table tr, .rank-table td { display: block; width: 100%; }
+  .dtable tr, .rank-table tr { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; background: #fff; }
+  .rank-table { border: 0; background: transparent; }
+  .dtable td, .rank-table td, .dtable tr:last-child td { border: 0; padding: 4px 0; }
+  .dtable td[data-label], .rank-table td[data-label] { display: flex; justify-content: space-between; gap: 12px; text-align: right; }
+  .dtable td[data-label]::before, .rank-table td[data-label]::before { content: attr(data-label); color: var(--muted); font-size: .78rem; font-weight: 600; text-align: left; flex-shrink: 0; }
+  .rank-table td.plc, .rank-table td.fee { flex-wrap: wrap; }
+  .td-act { padding-top: 8px !important; }
+  .td-act .btn { width: 100%; }
+}
+@media (max-width: 640px) {
+  .rank-table td.fee, .rank-table td.plc, .rank-table td[data-label="Ranking"] { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; row-gap: 1px; justify-items: end; align-items: baseline; }
+  .rank-table td.fee::before, .rank-table td.plc::before, .rank-table td[data-label="Ranking"]::before { grid-row: 1 / span 4; justify-self: start; }
+  .rank-table td.fee > *, .rank-table td.plc > *, .rank-table td[data-label="Ranking"] > * { grid-column: 2; margin: 0; }
+  .rank-table td.plc small { margin-bottom: 4px; }
+  .rank-table td[data-label="Ranking"] .badge { margin-bottom: 4px; }
+}

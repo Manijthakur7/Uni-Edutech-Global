@@ -69,10 +69,10 @@ $examStreams = array_values(array_filter($EP['streams'], fn($s) => (bool) array_
         <tr><td><span class="rk">#<?= $n + 1 ?></span></td>
           <td><div class="ccell"><?= logo($c) ?><div><a class="cname" href="/college.php?id=<?= e($c['id']) ?>"><?= e($c['name']) ?></a><div class="meta"><?= place($c) ?> · <?= e(implode(', ', $c['approvals'])) ?></div>
             <div class="row-actions"><button data-enquire="apply" data-college="<?= e($c['id']) ?>">→ Apply Now</button><button data-enquire="brochure" data-college="<?= e($c['id']) ?>">↓ Download Brochure</button></div></div></div></td>
-          <td class="fee"><b><?= fee($main['fee']) ?></b><small><?= e($main['course']) ?> · 1st year fees</small></td>
-          <td class="plc"><b><?= lpa($c['placement']['avg']) ?></b><small><?= e($c['placement']['avgShort'] ?? 'Average package') ?></small><b><?= lpa($c['placement']['high']) ?></b><small>Highest package</small></td>
-          <td><?= stars($c['rating']) ?></td>
-          <td><?= partner_tag($c) ?><small class="muted" style="display:block;margin-top:4px"><?= e($c['ranking']) ?></small></td></tr>
+          <td class="fee" data-label="Course fees"><b><?= fee($main['fee']) ?></b><small><?= e($main['course']) ?> · 1st year fees</small></td>
+          <td class="plc" data-label="Placement"><b><?= lpa($c['placement']['avg']) ?></b><small><?= e($c['placement']['avgShort'] ?? 'Average package') ?></small><b><?= lpa($c['placement']['high']) ?></b><small>Highest package</small></td>
+          <td data-label="Reviews"><?= stars($c['rating']) ?></td>
+          <td data-label="Ranking"><?= partner_tag($c) ?><small class="muted" style="display:block;margin-top:4px"><?= e($c['ranking']) ?></small></td></tr>
         <?php endforeach; ?>
       </tbody></table></div>
       <?php endforeach; ?>
