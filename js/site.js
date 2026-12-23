@@ -146,6 +146,43 @@
     form.name.value = side.name.value; form.mobile.value = side.mobile.value; form.email.focus();
   });
 
+  /* ---------- Write a review (university page): star rating and comment are required ---------- */
+  const rv = $('#reviewForm');
+  if (rv) {
+    const hint = $('#rvHint'), count = $('#rvCount'), msg = $('#rvMsg'), words = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
+    rv.addEventListener('change', (e) => { if (e.target.name === 'rating') { hint.textContent = e.target.value + '/5 · ' + words[e.target.value]; $('.star-input', rv).classList.remove('invalid'); } });
+    rv.message.addEventListener('input', () => { count.textContent = rv.message.value.length + ' / 1000'; });
+    rv.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const rating = $('input[name=rating]:checked', rv);
+      const checks = [
+        [!rating, $('.star-input', rv), 'Please choose a star rating.'],
+        [rv.message.value.trim().length < 20, rv.message, 'Please write your review (at least 20 characters).'],
+        [!rv.name.checkValidity(), rv.name, 'Please enter your full name.'],
+        [!rv.mobile.checkValidity(), rv.mobile, 'Please enter a valid 10-digit mobile number.'],
+        [!rv.course.value, rv.course, 'Please choose the course you studied.']
+      ];
+      checks.forEach(([bad, el]) => el.classList.toggle('invalid', bad));
+      const first = checks.find(c => c[0]);
+      if (first) { msg.className = 'form-msg err'; msg.textContent = first[2]; return; }
+      const btn = $('button[type=submit]', rv); btn.disabled = true; msg.className = 'form-msg'; msg.textContent = 'Sending…';
+      const body = { type: 'review', college: rv.dataset.college, rating: Number(rating.value), message: rv.message.value.trim(), name: rv.name.value.trim(),
+        mobile: rv.mobile.value.replace(/\D/g, '').slice(-10), course: rv.course.value, website: rv.website.value };
+      try {
+        const r = await fetch('/api/enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        if (!r.ok) {
+          const j = await r.json().catch(() => ({}));
+          msg.className = 'form-msg err';
+          msg.textContent = r.status === 422 ? (Object.values((j.error && j.error.errors) || {})[0] || 'Please check your review.')
+            : r.status === 429 ? 'Too many requests. Please try again in a minute.' : 'Sorry, we could not send your review right now. Please try again later.';
+          btn.disabled = false; return;
+        }
+      } catch (err) { msg.className = 'form-msg err'; msg.textContent = 'No connection. Please try again.'; btn.disabled = false; return; }
+      rv.reset(); hint.textContent = 'Tap a star'; count.textContent = '0 / 1000'; btn.disabled = false;
+      msg.className = 'form-msg ok'; msg.textContent = 'Thank you! Your review has been received and will appear here after it is verified.';
+    });
+  }
+
   /* ---------- Compare tray (up to 3 universities, kept in this browser) ---------- */
   const cmp = { get: () => store.get('ep_compare', []).filter(college), set: (v) => { store.set('ep_compare', v); drawTray(); syncCompare(); } };
   function drawTray() {

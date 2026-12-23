@@ -68,8 +68,24 @@ $highLabel = $pl['highLabel'] ?? 'Highest package';
       <section class="card c-sec" id="reviews"><h2>Student Reviews</h2>
         <div style="display:flex;gap:14px;align-items:center;margin-bottom:14px"><?= $c['rating'] === null ? '<p class="muted">No ratings yet.</p>' : stars($c['rating']) ?></div>
         <?php foreach ($reviews as $r): ?><div class="card review" style="margin-bottom:10px"><?= stars($r['rating']) ?><p>“<?= e($r['text']) ?>”</p><div class="who"><span class="avatar"><?= e(mb_substr($r['name'], 0, 1)) ?></span><div><b><?= e($r['name']) ?></b><div class="muted small"><?= e($r['course']) ?></div></div></div></div><?php endforeach; ?>
-        <?php if (!$reviews): ?><p class="muted">No written reviews yet. Studied here?</p><?php endif; ?>
-        <button class="btn btn-outline btn-sm" data-enquire="review" data-college="<?= e($c['id']) ?>">✍️ Write a review</button></section>
+        <?php if (!$reviews): ?><p class="muted">No written reviews yet. Studied here? Be the first to write one.</p><?php endif; ?>
+        <form class="review-form" id="reviewForm" data-college="<?= e($c['id']) ?>" novalidate>
+          <h3>✍️ Write a review of <?= e($c['name']) ?></h3>
+          <p class="muted small">Fields marked <span class="req">*</span> are required. Your mobile number is only used to verify the review and is never shown.</p>
+          <fieldset class="star-input"><legend>Your rating <span class="req">*</span></legend>
+            <div class="stars-pick"><?php for ($i = 5; $i >= 1; $i--): ?><input type="radio" id="rv-star<?= $i ?>" name="rating" value="<?= $i ?>" required><label for="rv-star<?= $i ?>" title="<?= $i ?> star<?= $i > 1 ? 's' : '' ?>"><span class="sr-only"><?= $i ?> star<?= $i > 1 ? 's' : '' ?></span>★</label><?php endfor; ?></div>
+            <span class="star-hint muted small" id="rvHint">Tap a star</span>
+          </fieldset>
+          <label class="rv-comment">Your review / comment <span class="req">*</span><textarea name="message" required minlength="20" maxlength="1000" rows="4" placeholder="Share your experience: faculty, campus, hostel, placements, fees… (at least 20 characters)"></textarea><small class="muted" id="rvCount">0 / 1000</small></label>
+          <div class="f-row two">
+            <label>Full Name <span class="req">*</span><input name="name" required minlength="2" maxlength="100" placeholder="Your name"></label>
+            <label>Mobile <span class="req">*</span><input name="mobile" type="tel" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" placeholder="10-digit mobile"></label>
+          </div>
+          <label>Course studied <span class="req">*</span><select name="course" required><option value="">Select course</option><?php foreach (array_unique(array_column($c['courses'], 'programme')) as $pn): ?><option><?= e($pn) ?></option><?php endforeach; ?></select></label>
+          <input class="hp-field" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn-accent" type="submit">Submit Review</button>
+          <p class="form-msg" id="rvMsg" role="status"></p>
+        </form></section>
 
       <section class="c-sec" id="similar" style="padding-left:0;padding-right:0"><h2>Similar Universities</h2>
         <div class="grid g-2">

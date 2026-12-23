@@ -522,3 +522,22 @@ body:has(.cmp-tray.show) .float-help { bottom: 86px; }
 .hp-field { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
 .modal-call { font-size: .88rem; margin: -4px 0 12px; color: var(--muted); }
 .modal-call a { color: var(--accent-dark); white-space: nowrap; }
+
+/* Write a review form (university page) */
+.review-form { margin-top: 18px; padding: 18px; border: 1px solid var(--border); border-radius: 10px; background: #fafbfd; }
+.review-form h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.review-form .req { color: #d92d20; }
+.review-form > label, .review-form .f-row label { display: block; font-size: .8rem; font-weight: 600; color: var(--muted); margin-bottom: 12px; }
+.review-form textarea, .review-form > label select { display: block; width: 100%; margin-top: 4px; padding: .62rem .75rem; border: 1px solid var(--border); border-radius: 7px; background: #fff; color: var(--text); font: inherit; resize: vertical; }
+.review-form textarea:focus, .review-form select:focus { outline: 0; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+.review-form .invalid, .review-form .star-input.invalid .stars-pick { border-color: #d92d20 !important; }
+.rv-comment small { display: block; text-align: right; font-weight: 400; margin-top: 3px; }
+.star-input { border: 0; padding: 0; margin: 12px 0; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.star-input legend { font-size: .8rem; font-weight: 600; color: var(--muted); padding: 0; margin-bottom: 4px; float: left; width: 100%; }
+.stars-pick { display: inline-flex; flex-direction: row-reverse; border: 1px solid transparent; border-radius: 7px; padding: 0 4px; }
+.stars-pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.stars-pick label { font-size: 2rem; line-height: 1; color: #d0d5dd; cursor: pointer; padding: 0 2px; transition: color .1s, transform .1s; }
+.stars-pick label:hover, .stars-pick label:hover ~ label, .stars-pick input:checked ~ label { color: #f5a623; }
+.stars-pick label:hover { transform: scale(1.12); }
+.stars-pick input:focus-visible + label { outline: 2px solid var(--primary); border-radius: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

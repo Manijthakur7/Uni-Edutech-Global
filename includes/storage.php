@@ -24,7 +24,7 @@ final class Store {
     public function save(array $rec): void {
         if ($this->kind === 'mysql') {
             db()->prepare('INSERT INTO enquiries (id, created_at, name, mobile, email, city, course, university_id, form_type, message, crm_status, crm_lead_id, crm_error) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)')
-                ->execute([$rec['id'], gmdate('Y-m-d H:i:s', strtotime($rec['at'])), $rec['name'], $rec['mobile'], $rec['email'], $rec['city'], $rec['course'], $rec['college'], $rec['type'], $rec['message'],
+                ->execute([$rec['id'], gmdate('Y-m-d H:i:s', strtotime($rec['at'])), $rec['name'], $rec['mobile'], $rec['email'], $rec['city'], $rec['course'], $rec['college'], $rec['type'], isset($rec['rating']) ? 'Rating ' . $rec['rating'] . '/5 · ' . $rec['message'] : $rec['message'],
                     $rec['crm']['status'] ?? 'not_configured', $rec['crm']['leadId'] ?? null, isset($rec['crm']['error']) ? mb_substr((string) $rec['crm']['error'], 0, 255) : null]);
             return;
         }

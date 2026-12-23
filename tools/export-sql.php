@@ -186,7 +186,7 @@ CREATE TABLE `enquiries` (
   `course` VARCHAR(120) NOT NULL DEFAULT '',
   `university_id` VARCHAR(160) NOT NULL DEFAULT '',
   `form_type` VARCHAR(20) NOT NULL DEFAULT 'counselling',
-  `message` VARCHAR(500) NOT NULL DEFAULT '',
+  `message` VARCHAR(1100) NOT NULL DEFAULT '',
   `crm_status` VARCHAR(20) NOT NULL DEFAULT 'not_configured',
   `crm_lead_id` VARCHAR(40) NULL,
   `crm_error` VARCHAR(255) NULL

@@ -78,8 +78,17 @@ function validate_enquiry(array $b): array {
     $types = ['counselling', 'apply', 'brochure', 'signup', 'review', 'compare', 'callback'];
     $e = ['name' => $s($b['name'] ?? '', 100), 'mobile' => preg_replace('/^(\+?91)(?=\d{10}$)/', '', preg_replace('/[\s-]/', '', $s($b['mobile'] ?? '', 20))),
         'email' => $s($b['email'] ?? '', 160), 'city' => $s($b['city'] ?? '', 80), 'course' => $s($b['course'] ?? '', 120), 'college' => $s($b['college'] ?? '', 160),
-        'type' => in_array($b['type'] ?? '', $types, true) ? $b['type'] : 'counselling', 'message' => $s($b['message'] ?? '', 500)];
+        'type' => in_array($b['type'] ?? '', $types, true) ? $b['type'] : 'counselling', 'message' => $s($b['message'] ?? '', 1000)];
     $errors = [];
+    if ($e['type'] === 'review' && $e['message'] !== '') {   // a written review needs a star rating and a real comment
+        $r = filter_var($b['rating'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 5]]);
+        if ($r === false) $errors['rating'] = 'Choose a star rating from 1 to 5.'; else $e['rating'] = $r;
+        if (mb_strlen($e['message']) < 20) $errors['message'] = 'Write at least 20 characters in your review.';
+        if (college($e['college']) === null) $errors['college'] = 'Choose a university to review.';
+        if ($e['course'] === '') $errors['course'] = 'Choose the course you studied.';
+    } else {
+        $e['message'] = mb_substr($e['message'], 0, 500);
+    }
     if (mb_strlen($e['name']) < 2) $errors['name'] = 'Enter your full name.';
     if (!preg_match('/^[6-9]\d{9}$/', $e['mobile'])) $errors['mobile'] = 'Enter a valid 10-digit mobile number.';
     if ($e['email'] !== '' && !filter_var($e['email'], FILTER_VALIDATE_EMAIL)) $errors['email'] = 'Enter a valid email address.';
@@ -168,9 +177,9 @@ function handle_api(string $path, Store $store): void {
             [$e, $errors] = validate_enquiry($body);
             if ($errors) { fail(422, 'Please correct the highlighted fields.', ['errors' => $errors]); return; }
             $rec = ['id' => bin2hex(random_bytes(16)), 'at' => gmdate('c')] + $e;
-            $rec['crm'] = forward_to_crm($e);
+            $rec['crm'] = $e['type'] === 'review' && isset($e['rating']) ? ['status' => 'review'] : forward_to_crm($e);   // written reviews are checked by the admin, not sent to the CRM as leads
             $store->save($rec);
-            ok(['id' => $rec['id'], 'message' => 'Thank you! Our counsellor will call you shortly.'], 201); return;
+            ok(['id' => $rec['id'], 'message' => isset($e['rating']) ? 'Thank you! Your review will appear after it is verified.' : 'Thank you! Our counsellor will call you shortly.'], 201); return;
         }
 
         if ($method === 'GET' && ($path === '/api/enquiries' || $path === '/api/enquiries.csv')) {
