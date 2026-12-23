@@ -541,3 +541,9 @@ body:has(.cmp-tray.show) .float-help { bottom: 86px; }
 .stars-pick label:hover { transform: scale(1.12); }
 .stars-pick input:focus-visible + label { outline: 2px solid var(--primary); border-radius: 4px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Review fields inside the enquiry popup */
+.modal-form .req { color: #d92d20; }
+.modal-form textarea { display: block; width: 100%; margin-top: 4px; padding: .62rem .75rem; border: 1px solid var(--border); border-radius: 7px; background: #fff; color: var(--text); font: inherit; resize: vertical; }
+.modal-form .star-input { margin: 4px 0 12px; }
+.modal-form .stars-pick label { font-size: 1.7rem; }
+.modal-form .invalid, .modal-form .star-input.invalid .stars-pick { border-color: #d92d20 !important; }

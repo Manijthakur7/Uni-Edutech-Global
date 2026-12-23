@@ -82,6 +82,9 @@
     $('#mBtn').textContent = m.btn; $('#mBtn').disabled = false; $('#mMsg').textContent = ''; $('#mMsg').className = 'form-msg';
     form.college.value = c ? c.id : ''; form.mode.value = mode;
     if (course) form.course.value = course; else if (c && c.courses.length === 1) form.course.value = c.courses[0];
+    const rvOn = mode === 'review'; $('.rv-only', form).hidden = !rvOn; $('#mStarHint').textContent = 'Tap a star';
+    $('.modal-call', form).hidden = rvOn; form.rvcollege.value = c ? c.id : '';
+    if (rvOn) $('#mSub').textContent = 'Fields marked * are required. Your mobile number is only used to verify the review and is never shown.';
     modal.hidden = false; document.body.classList.add('modal-open');
     setTimeout(() => form.name.focus(), 50);
   }
@@ -107,14 +110,25 @@
     modal.addEventListener('click', (e) => { if (e.target === modal || e.target.closest('[data-close]')) closeModal(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
   }
+  if (form) form.addEventListener('change', (e) => { if (e.target.name === 'rating') { $('#mStarHint').textContent = e.target.value + '/5 · ' + ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'][e.target.value]; $('.star-input', form).classList.remove('invalid'); } });
   if (form) form.addEventListener('submit', async (e) => {
     e.preventDefault(); let ok = true;
-    $$('input:not([type=hidden]):not(.hp-field), select', form).forEach(x => { const v = x.checkValidity(); x.classList.toggle('invalid', !v); ok = ok && v; });
-    const msg = $('#mMsg'), btn = $('#mBtn'), mode = form.mode.value;
-    if (!ok) { msg.className = 'form-msg err'; msg.textContent = 'Please enter your name, a valid 10-digit mobile number and a course.'; return; }
+    $$('input:not([type=hidden]):not(.hp-field):not([type=radio]), select:not([name=rvcollege])', form).forEach(x => { const v = x.checkValidity(); x.classList.toggle('invalid', !v); ok = ok && v; });
+    const msg = $('#mMsg'), btn = $('#mBtn'), mode = form.mode.value, isReview = mode === 'review';
+    const stars = $('input[name=rating]:checked', form);
+    if (isReview) {   // a review needs a university, a star rating and a real comment
+      const checks = [[!form.rvcollege.value, form.rvcollege, 'Please choose the university.'], [!stars, $('.star-input', form), 'Please choose a star rating.'],
+        [form.message.value.trim().length < 20, form.message, 'Please write your review (at least 20 characters).']];
+      checks.forEach(([bad, el]) => el.classList.toggle('invalid', bad));
+      const first = checks.find(x => x[0]);
+      if (first && ok) { msg.className = 'form-msg err'; msg.textContent = first[2]; return; }
+      ok = ok && !first;
+    }
+    if (!ok) { msg.className = 'form-msg err'; msg.textContent = isReview ? 'Please fill in all the fields marked *.' : 'Please enter your name, a valid 10-digit mobile number and a course.'; return; }
     btn.disabled = true; msg.className = 'form-msg'; msg.textContent = 'Sending…';
     const body = { name: form.name.value.trim(), mobile: form.mobile.value.replace(/\D/g, '').slice(-10), email: form.email.value.trim(), city: form.city.value.trim(),
       course: form.course.value, college: form.college.value, type: mode, website: form.website.value };
+    if (isReview) Object.assign(body, { college: form.rvcollege.value, rating: Number(stars.value), message: form.message.value.trim() });
     try {
       const r = await fetch('/api/enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       if (!r.ok) {
@@ -129,7 +143,7 @@
       msg.className = 'form-msg err'; msg.textContent = 'No connection. Please try again, or call us on the number above.'; btn.disabled = false; return;
     }
     msg.className = 'form-msg ok'; msg.textContent = (UE.modes[mode] || UE.modes.counselling).done;
-    store.set(SENT_KEY, Date.now()); clearTimeout(autoTimer);   // enquiry sent: stop the automatic popup
+    if (!isReview) { store.set(SENT_KEY, Date.now()); clearTimeout(autoTimer); }   // enquiry sent: stop the automatic popup
     setTimeout(closeModal, 2200);
   });
   document.addEventListener('click', (e) => {

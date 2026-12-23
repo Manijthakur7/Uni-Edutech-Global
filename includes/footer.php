@@ -8,7 +8,7 @@ $modes = [
     'brochure' => ['Download Brochure', 'Get Brochure', 'Thanks! The brochure will be sent to your email and WhatsApp shortly.'],
     'counselling' => ['Get Free Counselling', 'Request a Call Back', 'Thanks! A counsellor will call you within 24 hours.'],
     'signup' => ['Sign Up', 'Create Account', 'Welcome aboard! We\'ll send personalised university updates to you.'],
-    'review' => ['Write a Review', 'Continue', 'Thanks! We\'ll send you a link to write your verified review.'],
+    'review' => ['Write a Review', 'Submit Review', 'Thank you! Your review has been received and will appear after it is verified.'],
     'compare' => ['Get Expert Comparison', 'Request Comparison', 'Thanks! A counsellor will call you to walk through the comparison.'],
 ];
 // Small data set for the browser: search suggestions, compare tray and the enquiry popup.
@@ -41,11 +41,19 @@ $clientData = [
     <form class="modal-form" id="mForm" novalidate>
       <h3 id="mTitle"></h3><p class="muted" id="mSub"></p>
       <p class="modal-call">Prefer to talk now? Call our expert: <a href="<?= e(tel($brand['phone'])) ?>"><b>📞 <?= e($brand['phone']) ?></b></a> or email <a href="mailto:<?= e($brand['email']) ?>"><b><?= e($brand['email']) ?></b></a></p>
-      <div class="f-row"><label>Full Name<input name="name" required minlength="2" placeholder="Enter your name"></label></div>
-      <div class="f-row two"><label>Mobile<input name="mobile" type="tel" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" placeholder="10-digit mobile"></label>
+      <div class="f-row"><label>Full Name <span class="req">*</span><input name="name" required minlength="2" placeholder="Enter your name"></label></div>
+      <div class="f-row two"><label>Mobile <span class="req">*</span><input name="mobile" type="tel" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" placeholder="10-digit mobile"></label>
         <label>Email<input name="email" type="email" placeholder="you@example.com"></label></div>
       <div class="f-row two"><label>City<input name="city" placeholder="Your city"></label>
-        <label>Course Interested<select name="course" required><option value="">Select course</option><?php foreach ($clientData['courses'] as $fc): ?><option><?= e($fc['name']) ?></option><?php endforeach; ?></select></label></div>
+        <label>Course <span class="req">*</span><select name="course" required><option value="">Select course</option><?php foreach ($clientData['courses'] as $fc): ?><option><?= e($fc['name']) ?></option><?php endforeach; ?></select></label></div>
+      <div class="rv-only" hidden>
+        <div class="f-row"><label>University you studied at <span class="req">*</span><select name="rvcollege"><option value="">Select university</option><?php foreach ($EP['colleges'] as $fc): ?><option value="<?= e($fc['id']) ?>"><?= e($fc['name']) ?></option><?php endforeach; ?></select></label></div>
+        <fieldset class="star-input"><legend>Your rating <span class="req">*</span></legend>
+          <div class="stars-pick"><?php for ($i = 5; $i >= 1; $i--): ?><input type="radio" id="m-star<?= $i ?>" name="rating" value="<?= $i ?>"><label for="m-star<?= $i ?>" title="<?= $i ?> star<?= $i > 1 ? 's' : '' ?>"><span class="sr-only"><?= $i ?> star<?= $i > 1 ? 's' : '' ?></span>★</label><?php endfor; ?></div>
+          <span class="star-hint muted small" id="mStarHint">Tap a star</span>
+        </fieldset>
+        <div class="f-row"><label>Your review / comment <span class="req">*</span><textarea name="message" maxlength="1000" rows="3" placeholder="Share your experience: faculty, campus, hostel, placements, fees… (at least 20 characters)"></textarea></label></div>
+      </div>
       <input type="hidden" name="college"><input type="hidden" name="mode">
       <input class="hp-field" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="consent"><input type="checkbox" name="consent" required checked> I agree to be contacted by <?= e($brand['name']) ?> via call, SMS, email and WhatsApp.</label>
